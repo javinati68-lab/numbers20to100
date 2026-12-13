@@ -1,0 +1,3192 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Mr. Rocha’s English Class: Numbers 20-100</title>
+<style>
+  :root {
+    --bg-primary: #f4f7fb;
+    --bg-secondary: #ffffff;
+    --bg-tertiary: #eef3fa;
+    --text-primary: #1a2234;
+    --text-secondary: #4a5568;
+    --accent-main: #ff5722;
+    --accent-secondary: #7c4dff;
+    --accent-teal: #00bfa5;
+    --accent-yellow: #ffb300;
+    --border-color: #d0d9e8;
+    --shiny-blue: #00a8ff;
+    --shiny-blue-glow: rgba(0, 168, 255, 0.35);
+    --success: #16a34a;
+    --success-bg: #dcfce7;
+    --error: #dc2626;
+    --error-bg: #fee2e2;
+    --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    --card-radius: 18px;
+  }
+
+  [data-theme="dark"] {
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --bg-tertiary: #293548;
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --accent-main: #ff7043;
+    --accent-secondary: #9d7bff;
+    --accent-teal: #26c6da;
+    --accent-yellow: #ffca28;
+    --border-color: #334155;
+    --shiny-blue: #38bdf8;
+    --shiny-blue-glow: rgba(56, 189, 248, 0.45);
+    --success: #22c55e;
+    --success-bg: #14532d;
+    --error: #f87171;
+    --error-bg: #7f1d1d;
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  }
+
+  * {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', 'Comic Sans MS', 'Trebuchet MS', Arial, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  /* Header & Controls */
+  header {
+    background: linear-gradient(135deg, #0284c7, #7c3aed, #ea580c);
+    color: #ffffff;
+    padding: 16px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  }
+
+  .header-top {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .header-title {
+    margin: 0;
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    font-weight: 800;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .theme-badge {
+    background: #facc15;
+    color: #1e293b;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 12px;
+    padding: 10px 18px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    text-decoration: none;
+  }
+
+  .btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.18);
+  }
+
+  .btn:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .btn-theme {
+    background: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #0ea5e9, #2563eb);
+    color: #ffffff;
+  }
+
+  .btn-secondary {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    border: 2px solid var(--border-color);
+  }
+
+  .btn-check {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #ffffff;
+  }
+
+  .btn-submit {
+    background: linear-gradient(135deg, #f97316, #dc2626);
+    color: #ffffff;
+    font-size: 1.05rem;
+  }
+
+  .btn-print {
+    background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+    color: #ffffff;
+  }
+
+  .btn-audio {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #ffffff;
+    padding: 8px 14px;
+    font-size: 0.95rem;
+  }
+
+  /* Progress Bar */
+  .progress-wrapper {
+    max-width: 1100px;
+    margin: 12px auto 0;
+  }
+
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: #ffffff;
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 12px;
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #fde047, #4ade80, #38bdf8);
+    border-radius: 999px;
+    transition: width 0.4s ease;
+  }
+
+  /* Navigation Pills */
+  .nav-bar {
+    max-width: 1100px;
+    margin: 16px auto 0;
+    padding: 0 16px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  .nav-pill {
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    border: 2px solid var(--border-color);
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+
+  .nav-pill.active {
+    background: var(--shiny-blue);
+    color: #ffffff;
+    border-color: var(--shiny-blue);
+    box-shadow: 0 0 12px var(--shiny-blue-glow);
+  }
+
+  .nav-pill.completed {
+    border-color: var(--success);
+  }
+
+  /* Main Container */
+  main {
+    max-width: 1100px;
+    margin: 20px auto 60px;
+    padding: 0 16px;
+  }
+
+  .section-card {
+    display: none;
+    background: var(--bg-secondary);
+    border-radius: var(--card-radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+    border: 2px solid var(--border-color);
+    animation: fadeIn 0.35s ease;
+  }
+
+  .section-card.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 3px dashed var(--border-color);
+    padding-bottom: 14px;
+    margin-bottom: 20px;
+  }
+
+  .section-header h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    color: var(--accent-main);
+  }
+
+  .instruction-box {
+    background: var(--bg-tertiary);
+    border-left: 5px solid var(--shiny-blue);
+    padding: 14px 18px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+
+  .sample-box {
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.12), rgba(124, 58, 237, 0.12));
+    border: 2px dashed var(--accent-secondary);
+    padding: 12px 16px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+    font-size: 1rem;
+  }
+
+  /* Shiny Blue Border Inputs */
+  .shiny-input {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 1.05rem;
+    border-radius: 12px;
+    border: 3px solid var(--shiny-blue);
+    box-shadow: 0 0 12px var(--shiny-blue-glow), inset 0 1px 3px rgba(0, 168, 255, 0.2);
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    outline: none;
+    transition: box-shadow 0.2s ease, transform 0.15s ease;
+  }
+
+  .shiny-input:focus {
+    box-shadow: 0 0 18px var(--shiny-blue), 0 0 6px #ffffff;
+  }
+
+  .shiny-input:disabled {
+    opacity: 0.85;
+    cursor: not-allowed;
+  }
+
+  /* Media Containers */
+  .media-full {
+    width: 100%;
+    margin: 16px 0;
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--bg-tertiary);
+    border: 2px solid var(--border-color);
+    text-align: center;
+  }
+
+  .media-full img, .media-full video {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    max-height: 620px;
+  }
+
+  /* Intro Grid */
+  .intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 20px;
+  }
+
+  @media (max-width: 700px) {
+    .intro-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .form-group label {
+    display: block;
+    font-weight: 800;
+    margin-bottom: 8px;
+    font-size: 1.05rem;
+  }
+
+  /* Custom Dropdown Calendar */
+  .calendar-wrapper {
+    position: relative;
+  }
+
+  .calendar-popup {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    z-index: 900;
+    background: var(--bg-secondary);
+    border: 3px solid var(--shiny-blue);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+    border-radius: 16px;
+    padding: 16px;
+    width: 310px;
+    max-width: 92vw;
+  }
+
+  .calendar-popup.open {
+    display: block;
+  }
+
+  .cal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-weight: 800;
+  }
+
+  .cal-nav-btn {
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    border-radius: 8px;
+    padding: 4px 10px;
+    cursor: pointer;
+    font-weight: 800;
+  }
+
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    text-align: center;
+  }
+
+  .cal-day-name {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: var(--text-secondary);
+    padding-bottom: 4px;
+  }
+
+  .cal-day {
+    padding: 8px 4px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border: none;
+    background: transparent;
+    color: var(--text-primary);
+  }
+
+  .cal-day:hover {
+    background: var(--shiny-blue);
+    color: #ffffff;
+  }
+
+  .cal-day.selected {
+    background: var(--accent-main);
+    color: #ffffff;
+    font-weight: 800;
+  }
+
+  /* Feedback Badges */
+  .feedback-msg {
+    margin-top: 8px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: none;
+  }
+
+  .feedback-msg.correct {
+    display: block;
+    background: var(--success-bg);
+    color: var(--success);
+    border: 1px solid var(--success);
+  }
+
+  .feedback-msg.incorrect {
+    display: block;
+    background: var(--error-bg);
+    color: var(--error);
+    border: 1px solid var(--error);
+  }
+
+  .section-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 28px;
+    padding-top: 18px;
+    border-top: 2px solid var(--border-color);
+  }
+
+  /* Activity 3 Conversation */
+  .chat-row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding: 14px;
+    border-radius: 14px;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+  }
+
+  .student-a-bubble {
+    background: linear-gradient(135deg, #0284c7, #0369a1);
+    color: #ffffff;
+    padding: 12px 16px;
+    border-radius: 16px 16px 16px 4px;
+    max-width: 85%;
+    font-weight: 600;
+    align-self: flex-start;
+  }
+
+  .student-b-box {
+    align-self: flex-end;
+    width: 90%;
+    max-width: 650px;
+  }
+
+  select.shiny-input option:disabled {
+    text-decoration: line-through;
+    color: #94a3b8;
+    background-color: #e2e8f0;
+  }
+
+  /* Activity 4 Flashcards */
+  .flashcard-stage {
+    perspective: 1000px;
+    max-width: 440px;
+    height: 270px;
+    margin: 20px auto;
+    cursor: pointer;
+  }
+
+  .flashcard-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+  }
+
+  .flashcard-stage.flipped .flashcard-inner {
+    transform: rotateY(180deg);
+  }
+
+  .flashcard-front, .flashcard-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.2);
+    border: 4px solid #ffffff;
+  }
+
+  .flashcard-front {
+    background: linear-gradient(135deg, #ff5722, #ff9800, #ffc107);
+    color: #ffffff;
+  }
+
+  .flashcard-front .big-num {
+    font-size: 5rem;
+    font-weight: 900;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.25);
+  }
+
+  .flashcard-back {
+    background: linear-gradient(135deg, #7c3aed, #2563eb, #06b6d4);
+    color: #ffffff;
+    transform: rotateY(180deg);
+  }
+
+  .flashcard-back .word-text {
+    font-size: 2.3rem;
+    font-weight: 900;
+    text-transform: capitalize;
+    text-shadow: 0 3px 8px rgba(0,0,0,0.25);
+  }
+
+  .flashcard-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  /* Activity 5 Dictation */
+  .dictation-item {
+    background: var(--bg-tertiary);
+    padding: 16px;
+    border-radius: 14px;
+    margin-bottom: 14px;
+    border: 1px solid var(--border-color);
+  }
+
+  .dictation-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .dictation-top audio {
+    max-width: 100%;
+    height: 40px;
+  }
+
+  /* Activity 6 Brain Break Puzzle */
+  .puzzle-layout {
+    display: grid;
+    grid-template-columns: 1fr 240px;
+    gap: 20px;
+    align-items: start;
+  }
+
+  @media (max-width: 820px) {
+    .puzzle-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .puzzle-board-wrap {
+    width: 100%;
+    background: var(--bg-tertiary);
+    padding: 12px;
+    border-radius: 14px;
+    border: 2px solid var(--border-color);
+    text-align: center;
+  }
+
+  #puzzleCanvas {
+    max-width: 100%;
+    height: auto;
+    border: 3px solid var(--shiny-blue);
+    border-radius: 10px;
+    touch-action: none;
+    cursor: grab;
+    background: #ffffff;
+  }
+
+  .puzzle-sidebar {
+    background: var(--bg-tertiary);
+    padding: 14px;
+    border-radius: 14px;
+    border: 2px solid var(--border-color);
+    text-align: center;
+  }
+
+  .puzzle-sidebar img {
+    width: 100%;
+    border-radius: 10px;
+    border: 2px solid var(--border-color);
+  }
+
+  .timer-badge {
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: var(--accent-main);
+    margin: 10px 0;
+  }
+
+  /* Activity 7 Reading */
+  .reading-story {
+    background: var(--bg-tertiary);
+    padding: 20px;
+    border-radius: 16px;
+    border: 2px solid var(--border-color);
+    font-size: 1.12rem;
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+
+  .mcq-card {
+    background: var(--bg-tertiary);
+    padding: 16px;
+    border-radius: 14px;
+    margin-bottom: 14px;
+    border: 2px solid var(--border-color);
+  }
+
+  .mcq-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    margin-top: 8px;
+    border-radius: 10px;
+    background: var(--bg-secondary);
+    border: 2px solid var(--shiny-blue);
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  .mcq-option input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--shiny-blue);
+  }
+
+  /* Activity 8 Syntax Drag & Drop */
+  .syntax-card {
+    background: var(--bg-tertiary);
+    padding: 16px;
+    border-radius: 14px;
+    margin-bottom: 16px;
+    border: 2px solid var(--border-color);
+  }
+
+  .syntax-dropzone {
+    min-height: 54px;
+    padding: 10px;
+    border-radius: 12px;
+    border: 3px dashed var(--shiny-blue);
+    background: var(--bg-secondary);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin: 10px 0;
+  }
+
+  .syntax-bank {
+    min-height: 48px;
+    padding: 8px;
+    border-radius: 12px;
+    background: rgba(0, 168, 255, 0.08);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .word-tile {
+    padding: 8px 14px;
+    background: linear-gradient(135deg, #3b82f6, #6366f1);
+    color: #ffffff;
+    border-radius: 10px;
+    font-weight: 800;
+    cursor: grab;
+    user-select: none;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.18);
+    transition: transform 0.12s;
+  }
+
+  .word-tile:hover {
+    transform: scale(1.05);
+  }
+
+  /* Activity 9 Coloring Book */
+  .coloring-app {
+    border: 3px solid var(--shiny-blue);
+    border-radius: 18px;
+    overflow: hidden;
+    background: var(--bg-tertiary);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .coloring-app.fullscreen-mode {
+    position: fixed;
+    inset: 0;
+    z-index: 5000;
+    border-radius: 0;
+    height: 100vh;
+    width: 100vw;
+  }
+
+  .col-top-bar {
+    background: linear-gradient(90deg, #ec4899, #8b5cf6, #3b82f6);
+    color: #ffffff;
+    padding: 10px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .col-top-bar h3 {
+    margin: 0;
+    font-size: 1.15rem;
+  }
+
+  .col-btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .col-btn {
+    background: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .col-btn:hover {
+    background: rgba(255, 255, 255, 0.38);
+  }
+
+  .col-middle {
+    display: flex;
+    flex: 1;
+    min-height: 480px;
+  }
+
+  @media (max-width: 720px) {
+    .col-middle {
+      flex-direction: column;
+    }
+  }
+
+  .col-left-bar {
+    width: 155px;
+    background: var(--bg-secondary);
+    border-right: 2px solid var(--border-color);
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  @media (max-width: 720px) {
+    .col-left-bar {
+      width: 100%;
+      flex-direction: row;
+      flex-wrap: wrap;
+      border-right: none;
+      border-bottom: 2px solid var(--border-color);
+    }
+  }
+
+  .tool-btn {
+    padding: 9px 10px;
+    border-radius: 10px;
+    border: 2px solid var(--border-color);
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    font-weight: 800;
+    font-size: 0.88rem;
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .tool-btn.active {
+    background: var(--shiny-blue);
+    color: #ffffff;
+    border-color: var(--shiny-blue);
+    box-shadow: 0 0 10px var(--shiny-blue-glow);
+  }
+
+  .size-selector {
+    display: flex;
+    gap: 4px;
+    margin-top: 4px;
+  }
+
+  .size-btn {
+    flex: 1;
+    padding: 6px 4px;
+    border-radius: 8px;
+    border: 2px solid var(--border-color);
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    font-weight: 700;
+    font-size: 0.78rem;
+    cursor: pointer;
+  }
+
+  .size-btn.active {
+    background: var(--accent-main);
+    color: #ffffff;
+    border-color: var(--accent-main);
+  }
+
+  .col-canvas-viewport {
+    flex: 1;
+    background: #e2e8f0;
+    overflow: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 12px;
+    touch-action: none;
+  }
+
+  .canvas-stack {
+    position: relative;
+    background: #ffffff;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    transform-origin: center center;
+    transition: transform 0.15s ease;
+    touch-action: none;
+  }
+
+  .canvas-stack canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+  }
+
+  #colorLayerCanvas { z-index: 1; }
+  #outlineLayerCanvas { z-index: 2; pointer-events: none; }
+  #previewLayerCanvas { z-index: 3; cursor: crosshair; }
+
+  .col-bottom-bar {
+    background: var(--bg-secondary);
+    border-top: 2px solid var(--border-color);
+    padding: 12px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .palette-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .swatch-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 3px solid #ffffff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+
+  .swatch-btn.active {
+    transform: scale(1.22);
+    outline: 3px solid var(--shiny-blue);
+  }
+
+  .encouragement-pill {
+    background: linear-gradient(135deg, #fde047, #f59e0b);
+    color: #1e293b;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.92rem;
+  }
+
+  /* Results Dashboard */
+  .results-banner {
+    background: linear-gradient(135deg, #0ea5e9, #8b5cf6, #ec4899);
+    color: #ffffff;
+    padding: 24px;
+    border-radius: 18px;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .score-big {
+    font-size: 3.4rem;
+    font-weight: 900;
+    margin: 6px 0;
+  }
+
+  .charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+
+  .chart-card {
+    background: var(--bg-tertiary);
+    padding: 18px;
+    border-radius: 16px;
+    border: 2px solid var(--border-color);
+  }
+
+  .chart-card h3 {
+    margin-top: 0;
+    font-size: 1.15rem;
+    color: var(--accent-secondary);
+  }
+
+  .bar-row {
+    margin-bottom: 10px;
+  }
+
+  .bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    font-size: 0.88rem;
+    margin-bottom: 3px;
+  }
+
+  .bar-bg {
+    width: 100%;
+    height: 16px;
+    background: var(--bg-secondary);
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+  }
+
+  .bar-val {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.6s ease;
+  }
+
+  .rec-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .rec-item {
+    background: var(--bg-tertiary);
+    border-left: 5px solid var(--accent-teal);
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  /* Print Styles */
+  @media print {
+    @page {
+      margin: 12mm;
+    }
+    body {
+      background: #ffffff !important;
+      color: #000000 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    header, .nav-bar, .section-actions, .no-print {
+      display: none !important;
+    }
+    main {
+      margin: 0 !important;
+      padding: 0 !important;
+      max-width: 100% !important;
+    }
+    .section-card {
+      display: none !important;
+      box-shadow: none !important;
+      border: none !important;
+      padding: 0 !important;
+    }
+    #section-results {
+      display: block !important;
+      position: static !important;
+      top: 0 !important;
+    }
+    .results-banner {
+      background: #0284c7 !important;
+      color: #ffffff !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .bar-val, .chart-card, .rec-item {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <h1 class="header-title">
+      🎲 Mr. Rocha’s English Class: Numbers 20-100
+      <span class="theme-badge">Gogo's Crazy Bone</span>
+    </h1>
+    <div class="header-actions">
+      <button type="button" class="btn btn-theme" id="themeToggleBtn" onclick="toggleTheme()">🌙 Dark Mode</button>
+      <button type="button" class="btn btn-submit" onclick="submitWorksheet()">📊 Check & Submit Results</button>
+    </div>
+  </div>
+  <div class="progress-wrapper">
+    <div class="progress-info">
+      <span id="progressLabel">Progress: Introduction</span>
+      <span id="progressPercent">0% Complete</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-bar" id="navBar">
+  <button class="nav-pill active" onclick="goToSection(0)">🏠 Intro</button>
+  <button class="nav-pill" onclick="goToSection(1)">1. Video</button>
+  <button class="nav-pill" onclick="goToSection(2)">2. Comic</button>
+  <button class="nav-pill" onclick="goToSection(3)">3. Chat</button>
+  <button class="nav-pill" onclick="goToSection(4)">4. Cards</button>
+  <button class="nav-pill" onclick="goToSection(5)">5. Dictation</button>
+  <button class="nav-pill" onclick="goToSection(6)">6. Puzzle</button>
+  <button class="nav-pill" onclick="goToSection(7)">7. Reading</button>
+  <button class="nav-pill" onclick="goToSection(8)">8. Syntax</button>
+  <button class="nav-pill" onclick="goToSection(9)">9. Drawing</button>
+  <button class="nav-pill" onclick="submitWorksheet()">🏆 Results</button>
+</nav>
+
+<main>
+  <!-- SECTION 0: INTRODUCTION -->
+  <section class="section-card active" id="section-0">
+    <div class="section-header">
+      <h2>👋 Welcome to Gogo's Crazy Bone Number Adventure!</h2>
+      <span class="theme-badge">CEFR PreA1 – A1</span>
+    </div>
+    <div class="instruction-box">
+      Type your full name and select today's date from the dropdown calendar to start your worksheet!
+    </div>
+
+    <div class="media-full">
+      <img src="Image1.png" onerror="handleImgFallback(this, 'Image1')" alt="Gogo's Crazy Bone Welcome">
+    </div>
+
+    <div class="intro-grid">
+      <div class="form-group">
+        <label for="studentName">✏️ Student Name:</label>
+        <input type="text" id="studentName" class="shiny-input" placeholder="Type your name here..." oninput="updateProgress()">
+      </div>
+      <div class="form-group calendar-wrapper">
+        <label for="worksheetDate">📅 Select Date (Dropdown Calendar):</label>
+        <input type="text" id="worksheetDate" class="shiny-input" placeholder="Click to choose date..." readonly onclick="toggleCalendar()">
+        <div class="calendar-popup" id="calendarPopup">
+          <div class="cal-header">
+            <button type="button" class="cal-nav-btn" onclick="changeMonth(-1)">◀</button>
+            <span id="calMonthYear"></span>
+            <button type="button" class="cal-nav-btn" onclick="changeMonth(1)">▶</button>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-actions">
+      <span></span>
+      <button type="button" class="btn btn-primary" onclick="goToSection(1)">Next: Activity 1 ➡️</button>
+    </div>
+  </section>
+
+  <!-- SECTION 1: VIDEO DISCUSSION -->
+  <section class="section-card" id="section-1">
+    <div class="section-header">
+      <h2>🎬 Activity 1: Video Discussion</h2>
+      <span class="theme-badge">Writing • PreA1</span>
+    </div>
+    <div class="instruction-box">
+      Watch the video. Tell Mr. Rocha about the video. Write <strong>3 sentences</strong>.
+    </div>
+
+    <div class="media-full">
+      <video id="video1Player" controls playsinline preload="metadata" style="width:100%; height:auto;">
+        <source src="Video1.mp4" type="video/mp4">
+        Your browser does not support HTML5 video.
+      </video>
+    </div>
+
+    <div class="sample-box">
+      <strong>💡 Sample Sentence (CEFR PreA1):</strong> <em>"I see twenty red Gogos."</em>
+    </div>
+
+    <div class="form-group" style="margin-bottom:14px;">
+      <label for="act1_s1">Sentence 1:</label>
+      <input type="text" id="act1_s1" class="shiny-input" placeholder="Write sentence 1 here...">
+      <div class="feedback-msg" id="fb_act1_1"></div>
+    </div>
+    <div class="form-group" style="margin-bottom:14px;">
+      <label for="act1_s2">Sentence 2:</label>
+      <input type="text" id="act1_s2" class="shiny-input" placeholder="Write sentence 2 here...">
+      <div class="feedback-msg" id="fb_act1_2"></div>
+    </div>
+    <div class="form-group" style="margin-bottom:14px;">
+      <label for="act1_s3">Sentence 3:</label>
+      <input type="text" id="act1_s3" class="shiny-input" placeholder="Write sentence 3 here...">
+      <div class="feedback-msg" id="fb_act1_3"></div>
+    </div>
+
+    <div class="section-actions">
+      <button type="button" class="btn btn-secondary" onclick="goToSection(0)">⬅️ Previous</button>
+      <button type="button" class="btn btn-check" id="checkBtn1" onclick="checkActivity1()">✅ Check Answers</button>
+      <button type="button" class="btn btn-primary" onclick="goToSection(2)">Next: Activity 2 ➡️</button>
+    </div>
+  </section>
+
+  <!-- SECTION 2: COMIC -->
+  <section class="section-card" id="section-2">
+    <div class="section-header">
+      <h2>💬 Activity 2: Comic Story</h2>
+      <span class="theme-badge">Reading & Writing</span>
+    </div>
+    <div class="instruction-box">
+      Read the story from the comic below and write <strong>3 sentences</strong> about what happens!
+    </div>
+
+    <div class="media-full">
+      <img src="Image2.png" onerror="handleImgFallback(this, 'Image2')" alt="Gogo Comic Story">
+    </div>
+
+    <div class="sample-box">
+      <strong>💡 Simple Sample Sentence:</strong> <em>"The boy has thirty Gogos."</em>
+    </div>
+
+    <div class="form-group" style="margin-bottom:14px;">
+      <label for="act2_s1">Sentence 1:</label>
+      <input type="text" id="act2_s1" class="shiny-input" placeholder="Write sentence 1 about the comic...">
+      <div class="feedback-msg" id="fb_act2_1"></div>
+    </div>
+    <div class="form-group" style="margin-bottom:14px;">
+      <label for="act2_s2">Sentence 2:</label>
+      <input type="text" id="act2_s2" class="shiny-input" placeholder="Write sentence 2 about the comic...">
+      <div class="feedback-msg" id="fb_act2_2"></div>
+    </div>
+    <div class="form-group" style="margin-bottom:14px;">
+      <label for="act2_s3">Sentence 3:</label>
+      <input type="text" id="act2_s3" class="shiny-input" placeholder="Write sentence 3 about the comic...">
+      <div class="feedback-msg" id="fb_act2_3"></div>
+    </div>
+
+    <div class="section-actions">
+      <button type="button" class="btn btn-secondary" onclick="goToSection(1)">⬅️ Previous</button>
+      <button type="button" class="btn btn-check" id="checkBtn2" onclick="checkActivity2()">✅ Check Answers</button>
+      <button type="button" class="btn btn-primary" onclick="goToSection(3)">Next: Activity 3 ➡️</button>
+    </div>
+  </section>
+
+  <!-- SECTION 3: CONVERSATION -->
+  <section class="section-card" id="section-3">
+    <div class="section-header">
+      <h2>🗣️ Activity 3: Shopping Conversation</h2>
+      <span class="theme-badge">Dialogue • PreA1</span>
+    </div>
+    <div class="instruction-box">
+      Two second graders are talking about going shopping, buying Gogo's Crazy Bones, and how much they spent. Read <strong>Student A</strong> and choose the only matching response for <strong>Student B</strong> from each dropdown!
+    </div>
+
+    <div class="media-full">
+      <img src="Image4.png" onerror="handleImgFallback(this, 'Image4')" alt="Shopping for Gogos">
+    </div>
+
+    <div id="conversationContainer"></div>
+
+    <div class="section-actions">
+      <button type="button" class="btn btn-secondary" onclick="goToSection(2)">⬅️ Previous</button>
+      <button type="button" class="btn btn-check" id="checkBtn3" onclick="checkActivity3()">✅ Check Answers</button>
+      <button type="button" class="btn btn-primary" onclick="goToSection(4)">Next: Activity 4 ➡️</button>
+    </div>
+  </section>
+
+  <!-- SECTION 4: VOCABULARY FLASHCARDS -->
+  <section class="section-card" id="section-4">
+    <div class="section-header">
+      <h2>🃏 Activity 4: Vocabulary & 40 Flashcards</h2>
+      <span class="theme-badge">Listen & Repeat</span>
+    </div>
+    <div class="instruction-box">
+      Look at the picture, listen, and repeat! Then practice with <strong>40 mixed flashcards</strong> (numbers 20–100). Click the card or button to flip it over, and listen aloud!
+    </div>
+
+    <div class="media-full">
+      <img src="Image3.png" onerror="handleImgFallback(this, 'Image3')" alt="Numbers Vocabulary">
+    </div>
+
+    <div style="text-align:center; font-weight:800; font-size:1.1rem; margin-top:12px;">
+      Card <span id="fcCounter">1</span> of 40 • Cards Practiced: <span id="fcPracticedCount">0</span>/40
+    </div>
+
+    <div class="flashcard-stage" id="flashcardStage" onclick="flipFlashcard()">
+      <div class="flashcard-inner">
+        <div class="flashcard-front">
+          <span style="font-size:1rem; font-weight:800; opacity:0.9;">GOGO NUMBER</span>
+          <div class="big-num" id="fcNumber">20</div>
+          <span style="font-size:0.9rem;">Click to see word</span>
+        </div>
+        <div class="flashcard-back">
+          <span style="font-size:1rem; font-weight:800; opacity:0.9;">ENGLISH WORD</span>
+          <div class="word-text" id="fcWord">twenty</div>
+          <span style="font-size:0.9rem;">Click to see number</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flashcard-controls">
+      <button type="button" class="btn btn-secondary" onclick="prevFlashcard()">◀ Prev Card</button>
+      <button type="button" class="btn btn-primary" onclick="flipFlashcard()">🔄 Turn Card Over</button>
+      <button type="button" class="btn btn-audio" onclick="speakCurrentFlashcard()">🔊 Read Aloud</button>
+      <button type="button" class="btn btn-secondary" onclick="nextFlashcard()">Next Card ▶</button>
+      <button type="button" class="btn btn-secondary" onclick="shuffleFlashcards()">🔀 Mix Up</button>
+    </div>
+    <div class="feedback-msg" id="fb_act4" style="max-width:560px; margin:14px auto;"></div>
+
+    <div class="section-actions">
+      <button type="button" class="btn btn-secondary" onclick="goToSection(3)">⬅️ Previous</button>
+      <button type="button" class="btn btn-check" id="checkBtn4" onclick="checkActivity4()">✅ Mark Vocabulary Complete</button>
+      <button type="button" class="btn btn-primary" onclick="goToSection(5)">Next: Activity 5 ➡️</button>
+    </div>
+  </section>
+
+  <!-- SECTION 5: DICTATION -->
+  <section class="section-card" id="section-5">
+    <div class="section-header">
+      <h2>🎧 Activity 5: Dictation</h2>
+      <span class="theme-badge">Listen & Write</span>
+    </div>
+    <div class="instruction-box">
+      Listen carefully to each audio clip and write the exact sentence in the box!
+    </div>
+
+    <div class="media-full">
+      <img src="Image4.png" onerror="handleImgFallback(this, 'Image4')" alt="Gogo Dictation">
+    </div>
+
+    <div id="dictationContainer"></div>
+
+    <div class="section-actions">
+      <button type="button" class="btn btn-secondary" onclick="goToSection(4)">⬅️ Previous</button>
+      <button type="button" class="btn btn-check" id="checkBtn5" onclick="checkActivity5()">✅ Check Answers</button>
+      <button type="button" class="btn btn-primary" onclick="goToSection(6)">Next: Activity 6 ➡️</button>
+    </div>
+  </section>
+
+  <!-- SECTION 6: BRAIN BREAK PUZZLE -->
+  <section class="section-card" id="section-6">
+    <div class="section-header">
+      <h2>🧩 Activity 6: Brain Break (28-Piece Puzzle)</h2>
+      <span class="theme-badge">Drag & Drop</span>
+    </div>
+    <div class="instruction-box">
+      Drag and drop the <strong>28 shuffled squares</strong> on the canvas to rebuild the target Gogo picture!
+    </div>
+
+    <div class="puzzle-layout">
+      <div class="puzzle-board-wrap">
+        <div style="font-size:0.9rem; font-weight:700; margin-bottom:8px; color:var(--text-secondary);">
+          Drag each square piece into its matching grid slot on the board! Pieces snap cleanly when aligned.
+        </div>
+        <canvas id="puzzleCanvas" width="700" height="400"></canvas>
+      </div>
+      <div class="puzzle-sidebar">
+        <strong>🎯 Target Image (Image5):</strong>
+        <img id="targetPuzzleImg" src="Image5.png" alt="Target Puzzle">
+        <div class="timer-badge">⏱️ <span id="puzzleTimer">00:00</span></div>
+        <div style="font-weight:700; margin-bottom:10px;">Aligned Pieces: <span id="puzzleMatchedCount">0</span> / 28</div>
+        <button type="button" class="btn btn-primary" style="width:100%;" onclick="initPuzzle(true)">🔁 Do Again</button>
+      </div>
+    </div>
+    <div class="feedback-msg" id="fb_act6" style="margin-top:14px;"></div>
+
+    <div class="section-actions">
+      <button type="button" class="btn btn-secondary" onclick="goToSection(5)">⬅️ Previous</button>
+      <button type="button" class="btn btn-check" id="checkBtn6" onclick="checkActivity6()">✅ Check Puzzle</button>
+      <button type="button" class="btn btn-primary" onclick="goToSection(7)">Next: Activity 7 ➡️</button>
+    </div>
+  </section>
+
+  <!-- SECTION 7: READING COMPREHENSION -->
+  <section class="section-card" id="section-7">
+    <div class="section-header">
+      <h2>📖 Activity 7: Reading Comprehension</h2>
+      <span class="theme-badge">Grade 1 • Listen & Read</span>
+    </div>
+    <div class="instruction-box">
+      Listen to the audio and read the story <strong>"My Gogos Collection"</strong>. Then select the correct answer for each question.
+    </div>
+
+    <div class="media-full">
+      <img src="Image5.png" onerror="handleImgFallback(this, 'Image5')" alt="My Gogos Collection">
+    </div>
+
+    <div style="margin: 14px 0; display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+      <strong>🔊 Listen to Story (Audio9):</strong>
+      <audio controls src="Audio9.mp3" style="max-width:100%;">Your browser does not support audio.</audio>
+      <button type="button" class="btn btn-audio" onclick="speakText(storyText)">🗣️ Read Aloud Backup</button>
+    </div>
+
+    <div class="reading-story">
+      <h3 style="margin-top:0; color:var(--accent-main);">My Gogos Collection <small style="font-size:0.85rem; color:var(--text-secondary);">| Grade 1</small></h3>
+      <p>My name is Ben. I am seven years old. I am in first grade.<br>
+      I love Gogos! Gogos are small, colorful toys. They look like funny monsters and animals.<br>
+      I have 40 Gogos. My favorite Gogo is red. It has big eyes and a funny face.<br>
+      Every day, I take my Gogos to school. I play with my friends at recess.<br>
+      My friend Tom has 30 Gogos. My friend Sam has 20 Gogos.<br>
+      We put our Gogos on the ground. We push them with our fingers. We try to hit the other Gogos.<br>
+      Sometimes I win. Sometimes I lose. That is okay!<br>
+      I keep my Gogos in a blue box.<br>
+      I love my Gogos because they are fun to play with!</p>
+    </div>
+
+    <div id="readingQuestionsContainer"></div>
+
+    <div class="section-actions">
+      <button type="button" class="btn btn-secondary" onclick="goToSection(6)">⬅️ Previous</button>
+      <button type="button" class="btn btn-check" id="checkBtn7" onclick="checkActivity7()">✅ Check Answers</button>
+      <button type="button" class="btn btn-primary" onclick="goToSection(8)">Next: Activity 8 ➡️</button>
+    </div>
+  </section>
+
+  <!-- SECTION 8: SYNTAX -->
+  <section class="section-card" id="section-8">
+    <div class="section-header">
+      <h2>🔤 Activity 8: Sentence Syntax</h2>
+      <span class="theme-badge">CEFR A1 • Drag & Drop</span>
+    </div>
+    <div class="instruction-box">
+      Drag and drop (or click) the mixed-up words to form complete sentences about Gogos and numbers 20–100. Click the speaker button to hear each sentence read aloud!
+    </div>
+
+    <div id="syntaxContainer"></div>
+
+    <div class="section-actions">
+      <button type="button" class="btn btn-secondary" onclick="goToSection(7)">⬅️ Previous</button>
+      <button type="button" class="btn btn-check" id="checkBtn8" onclick="checkActivity8()">✅ Check Answers</button>
+      <button type="button" class="btn btn-primary" onclick="goToSection(9)">Next: Activity 9 ➡️</button>
+    </div>
+  </section>
+
+  <!-- SECTION 9: INTERACTIVE DIGITAL COLORING BOOK -->
+  <section class="section-card" id="section-9">
+    <div class="section-header">
+      <h2>🎨 Activity 9: Gogo's Digital Coloring Book</h2>
+      <span class="theme-badge">Protected Outlines</span>
+    </div>
+    <div class="instruction-box">
+      Color <strong>Image6</strong>! Choose a tool and one of the 10 bright colors. Black outlines stay 100% protected and colors stay neatly inside the shapes!
+    </div>
+
+    <div class="coloring-app" id="coloringApp">
+      <!-- TOP TOOLBAR -->
+      <div class="col-top-bar">
+        <h3>🖍️ Gogo's Coloring Studio</h3>
+        <div class="col-btn-group">
+          <button type="button" class="col-btn" title="Undo last stroke" onclick="colUndo()">↩️ Undo</button>
+          <button type="button" class="col-btn" title="Redo stroke" onclick="colRedo()">↪️ Redo</button>
+          <button type="button" class="col-btn" title="Zoom In" onclick="colZoom(0.15)">🔍+ In</button>
+          <button type="button" class="col-btn" title="Zoom Out" onclick="colZoom(-0.15)">🔍- Out</button>
+          <button type="button" class="col-btn" title="Fit to Screen" onclick="colFitScreen()">⛶ Fit</button>
+          <button type="button" class="col-btn" title="Save Progress" onclick="colSaveProgress()">💾 Save</button>
+          <button type="button" class="col-btn" title="Download PNG" onclick="colDownloadPNG()">⬇️ PNG</button>
+          <button type="button" class="col-btn" title="Toggle Fullscreen" onclick="colToggleFullscreen()">🖥️ Fullscreen</button>
+        </div>
+      </div>
+
+      <!-- MIDDLE WORKSPACE -->
+      <div class="col-middle">
+        <!-- LEFT TOOLBAR -->
+        <div class="col-left-bar">
+          <strong style="font-size:0.85rem;">🛠️ Tools:</strong>
+          <button type="button" class="tool-btn active" id="tool-pencil" title="Pencil tool" onclick="selectColTool('pencil')">✏️ Pencil</button>
+          <button type="button" class="tool-btn" id="tool-brush" title="Smooth Brush tool" onclick="selectColTool('brush')">🖌️ Brush</button>
+          <button type="button" class="tool-btn" id="tool-fill" title="Fill enclosed area" onclick="selectColTool('fill')">🪣 Fill Tool</button>
+          <button type="button" class="tool-btn" id="tool-eraser" title="Erase coloring only" onclick="selectColTool('eraser')">🧼 Eraser</button>
+
+          <strong style="font-size:0.85rem; margin-top:6px;">📏 Width:</strong>
+          <div class="size-selector">
+            <button type="button" class="size-btn" id="size-small" title="Thin / Small" onclick="selectColSize('small')">Thin</button>
+            <button type="button" class="size-btn active" id="size-medium" title="Medium" onclick="selectColSize('medium')">Med</button>
+            <button type="button" class="size-btn" id="size-large" title="Thick / Large" onclick="selectColSize('large')">Thick</button>
+          </div>
+          <div style="font-size:0.8rem; margin-top:6px; color:var(--text-secondary);">
+            Active: <strong id="activeToolLabel">Pencil (Med)</strong>
+          </div>
+        </div>
+
+        <!-- CENTER CANVAS STACK -->
+        <div class="col-canvas-viewport" id="colViewport">
+          <div class="canvas-stack" id="canvasStack" style="width:600px; height:480px;">
+            <canvas id="colorLayerCanvas" width="600" height="480"></canvas>
+            <canvas id="outlineLayerCanvas" width="600" height="480"></canvas>
+            <canvas id="previewLayerCanvas" width="600" height="480"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOM TOOLBAR -->
+      <div class="col-bottom-bar">
+        <div class="palette-wrap" id="paletteWrap"></div>
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <span style="font-weight:800; font-size:0.9rem;">Color: <span id="currentColorName" style="padding:2px 10px; border-radius:8px; background:#ef4444; color:#fff;">Red</span></span>
+          <span class="encouragement-pill" id="colEncourage">🌟 Great job! Keep coloring!</span>
+          <button type="button" class="btn btn-secondary" style="padding:6px 12px; font-size:0.85rem;" title="Clear student colors" onclick="colClear()">🧹 Clear</button>
+          <button type="button" class="btn btn-submit" style="padding:6px 12px; font-size:0.85rem;" title="Reset illustration" onclick="colReset()">🔄 Reset</button>
+        </div>
+      </div>
+    </div>
+    <div class="feedback-msg" id="fb_act9" style="margin-top:12px;"></div>
+
+    <div class="section-actions">
+      <button type="button" class="btn btn-secondary" onclick="goToSection(8)">⬅️ Previous</button>
+      <button type="button" class="btn btn-check" id="checkBtn9" onclick="checkActivity9()">✅ Finish Coloring</button>
+      <button type="button" class="btn btn-submit" onclick="submitWorksheet()">🏆 Submit & View Results ➡️</button>
+    </div>
+  </section>
+
+  <!-- SECTION 10: RESULTS & ANALYTICS -->
+  <section class="section-card" id="section-results">
+    <div class="results-banner">
+      <div style="font-size:1.1rem; font-weight:700;">Mr. Rocha’s English Class: Numbers 20-100 • Gogo's Crazy Bone</div>
+      <h2 style="margin:6px 0; font-size:2rem;" id="resStudentHeader">Student Report</h2>
+      <div class="score-big" id="resOverallScore">0%</div>
+      <div id="resOverallFeedback" style="font-size:1.15rem; font-weight:700;">Great effort!</div>
+    </div>
+
+    <div class="charts-grid">
+      <!-- Colorful Bar Chart -->
+      <div class="chart-card">
+        <h3>📊 Activity Scores Breakdown</h3>
+        <div id="barChartContainer"></div>
+      </div>
+
+      <!-- Colorful Donut / Pie Chart & Skill Mastery -->
+      <div class="chart-card" style="display:flex; flex-direction:column; align-items:center; justify-content:center;">
+        <h3>🍩 Overall Mastery Chart</h3>
+        <canvas id="donutChartCanvas" width="240" height="240"></canvas>
+        <div id="donutLegend" style="margin-top:12px; font-weight:700; text-align:center;"></div>
+      </div>
+    </div>
+
+    <div class="chart-card" style="margin-bottom:20px;">
+      <h3>🎯 8 Personalized Recommendations Based on Your Answers</h3>
+      <ul class="rec-list" id="recommendationsList"></ul>
+    </div>
+
+    <div class="section-actions no-print">
+      <button type="button" class="btn btn-secondary" onclick="goToSection(0)">🏠 Back to Start</button>
+      <button type="button" class="btn btn-print" onclick="printResults()">🖨️ Print Results</button>
+    </div>
+  </section>
+</main>
+
+<script>
+/* =========================================================
+   GLOBAL STATE & NAVIGATION
+   ========================================================= */
+let currentSection = 0;
+const checkedActivities = { 1:false, 2:false, 3:false, 4:false, 5:false, 6:false, 7:false, 8:false, 9:false };
+const activityScores = { 1:0, 2:0, 3:0, 4:0, 5:0, 6:0, 7:0, 8:0, 9:0 };
+
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  document.getElementById('themeToggleBtn').innerHTML = isDark ? '🌙 Dark Mode' : '☀️ Light Mode';
+}
+
+function goToSection(idx) {
+  currentSection = idx;
+  document.querySelectorAll('.section-card').forEach(sec => sec.classList.remove('active'));
+  const target = idx === 10 ? document.getElementById('section-results') : document.getElementById('section-' + idx);
+  if (target) target.classList.add('active');
+
+  document.querySelectorAll('.nav-pill').forEach((pill, i) => {
+    pill.classList.toggle('active', i === idx);
+  });
+
+  const names = [
+    'Introduction', 'Activity 1: Video', 'Activity 2: Comic', 'Activity 3: Conversation',
+    'Activity 4: Vocabulary', 'Activity 5: Dictation', 'Activity 6: Brain Break',
+    'Activity 7: Reading', 'Activity 8: Syntax', 'Activity 9: Drawing', 'Final Results'
+  ];
+  document.getElementById('progressLabel').textContent = 'Current: ' + names[idx];
+  updateProgress();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateProgress() {
+  let done = 0;
+  if (document.getElementById('studentName').value.trim()) done += 0.5;
+  if (document.getElementById('worksheetDate').value.trim()) done += 0.5;
+  for (let k = 1; k <= 9; k++) {
+    if (checkedActivities[k]) done += 1;
+  }
+  const pct = Math.min(100, Math.round((done / 10) * 100));
+  document.getElementById('progressPercent').textContent = pct + '% Complete';
+  document.getElementById('progressFill').style.width = pct + '%';
+
+  document.querySelectorAll('.nav-pill').forEach((pill, i) => {
+    if (i >= 1 && i <= 9 && checkedActivities[i]) {
+      pill.classList.add('completed');
+    }
+  });
+}
+
+function handleImgFallback(img, label) {
+  if (img.dataset.triedJpg !== '1') {
+    img.dataset.triedJpg = '1';
+    img.src = label + '.jpg';
+    return;
+  }
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="360" viewBox="0 0 800 360">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0284c7"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient></defs>
+    <rect width="800" height="360" fill="url(#g)" rx="16"/>
+    <text x="400" y="165" font-family="Arial, sans-serif" font-size="34" font-weight="bold" fill="#ffffff" text-anchor="middle">Gogo's Crazy Bone • ${label}</text>
+    <text x="400" y="210" font-family="Arial, sans-serif" font-size="20" fill="#fde047" text-anchor="middle">Place ${label}.png or ${label}.jpg in the same folder</text>
+  </svg>`;
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+
+function speakText(text) {
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'en-US';
+    utter.rate = 0.9;
+    window.speechSynthesis.speak(utter);
+  }
+}
+
+/* =========================================================
+   DROPDOWN CALENDAR
+   ========================================================= */
+let calDate = new Date();
+let selectedDateStr = '';
+
+function toggleCalendar() {
+  document.getElementById('calendarPopup').classList.toggle('open');
+  renderCalendar();
+}
+
+function changeMonth(delta) {
+  calDate.setMonth(calDate.getMonth() + delta);
+  renderCalendar();
+}
+
+function renderCalendar() {
+  const year = calDate.getFullYear();
+  const month = calDate.getMonth();
+  const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  document.getElementById('calMonthYear').textContent = `${monthNames[month]} ${year}`;
+
+  const grid = document.getElementById('calGrid');
+  grid.innerHTML = '';
+  ['Su','Mo','Tu','We','Th','Fr','Sa'].forEach(d => {
+    const el = document.createElement('div');
+    el.className = 'cal-day-name';
+    el.textContent = d;
+    grid.appendChild(el);
+  });
+
+  const firstDay = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+  for (let i = 0; i < firstDay; i++) {
+    grid.appendChild(document.createElement('div'));
+  }
+  for (let d = 1; d <= daysInMonth; d++) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'cal-day';
+    const formatted = `${monthNames[month]} ${d}, ${year}`;
+    if (formatted === selectedDateStr) btn.classList.add('selected');
+    btn.textContent = d;
+    btn.onclick = () => {
+      selectedDateStr = formatted;
+      document.getElementById('worksheetDate').value = formatted;
+      document.getElementById('calendarPopup').classList.remove('open');
+      updateProgress();
+    };
+    grid.appendChild(btn);
+  }
+}
+
+document.addEventListener('click', (e) => {
+  const wrap = document.querySelector('.calendar-wrapper');
+  if (wrap && !wrap.contains(e.target)) {
+    document.getElementById('calendarPopup').classList.remove('open');
+  }
+});
+
+/* =========================================================
+   ACTIVITY 1 & 2: SENTENCE CHECKERS
+   ========================================================= */
+function validateSentence(val) {
+  const trimmed = val.trim();
+  const words = trimmed.split(/\s+/).filter(Boolean);
+  return words.length >= 3;
+}
+
+function checkActivity1() {
+  if (checkedActivities[1]) return;
+  let score = 0;
+  for (let i = 1; i <= 3; i++) {
+    const inp = document.getElementById('act1_s' + i);
+    const fb = document.getElementById('fb_act1_' + i);
+    inp.disabled = true;
+    if (validateSentence(inp.value)) {
+      score++;
+      fb.className = 'feedback-msg correct';
+      fb.textContent = '✅ Great sentence!';
+    } else {
+      fb.className = 'feedback-msg incorrect';
+      fb.textContent = '❌ Please write a complete sentence (at least 3 words). Example: I see twenty red Gogos.';
+    }
+  }
+  checkedActivities[1] = true;
+  activityScores[1] = Math.round((score / 3) * 100);
+  document.getElementById('checkBtn1').disabled = true;
+  updateProgress();
+}
+
+function checkActivity2() {
+  if (checkedActivities[2]) return;
+  let score = 0;
+  for (let i = 1; i <= 3; i++) {
+    const inp = document.getElementById('act2_s' + i);
+    const fb = document.getElementById('fb_act2_' + i);
+    inp.disabled = true;
+    if (validateSentence(inp.value)) {
+      score++;
+      fb.className = 'feedback-msg correct';
+      fb.textContent = '✅ Awesome story sentence!';
+    } else {
+      fb.className = 'feedback-msg incorrect';
+      fb.textContent = '❌ Needs a complete sentence about the comic. Example: The boy has thirty Gogos.';
+    }
+  }
+  checkedActivities[2] = true;
+  activityScores[2] = Math.round((score / 3) * 100);
+  document.getElementById('checkBtn2').disabled = true;
+  updateProgress();
+}
+
+/* =========================================================
+   ACTIVITY 3: 16-LINE CONVERSATION (8 PAIRS)
+   ========================================================= */
+const conversationPairs = [
+  {
+    a: "1. Hi! Where are you going today?",
+    b: "Hi! I am going to the toy store."
+  },
+  {
+    a: "3. Cool! What toys do you want to buy?",
+    b: "I want to buy Gogo's Crazy Bones!"
+  },
+  {
+    a: "5. How much money do you have in your bag?",
+    b: "I have one hundred dollars in my bag."
+  },
+  {
+    a: "7. Wow! How many Gogos are in the big red box?",
+    b: "There are fifty Gogos in the big red box."
+  },
+  {
+    a: "9. How much does the big red box cost?",
+    b: "The big red box costs forty dollars."
+  },
+  {
+    a: "11. Do you want the small blue bag too?",
+    b: "Yes! The small blue bag has twenty Gogos."
+  },
+  {
+    a: "13. How much did you spend at the toy store?",
+    b: "I spent sixty dollars for seventy Gogos!"
+  },
+  {
+    a: "15. Can we play with your new Gogos after school?",
+    b: "Yes, let's play at three o'clock!"
+  }
+];
+
+let shuffledBOptions = [];
+
+function initActivity3() {
+  shuffledBOptions = conversationPairs.map((p, idx) => ({ id: idx, text: p.b }));
+  for (let i = shuffledBOptions.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffledBOptions[i], shuffledBOptions[j]] = [shuffledBOptions[j], shuffledBOptions[i]];
+  }
+
+  const container = document.getElementById('conversationContainer');
+  container.innerHTML = '';
+
+  conversationPairs.forEach((pair, idx) => {
+    const row = document.createElement('div');
+    row.className = 'chat-row';
+
+    const bubbleA = document.createElement('div');
+    bubbleA.className = 'student-a-bubble';
+    bubbleA.innerHTML = `<strong>Student A:</strong> ${pair.a}`;
+
+    const boxB = document.createElement('div');
+    boxB.className = 'student-b-box';
+    const labelB = document.createElement('label');
+    labelB.style.fontWeight = '800';
+    labelB.style.display = 'block';
+    labelB.style.marginBottom = '4px';
+    labelB.textContent = 'Student B:';
+
+    const sel = document.createElement('select');
+    sel.className = 'shiny-input conv-select';
+    sel.id = 'conv_sel_' + idx;
+    sel.dataset.row = idx;
+
+    const defaultOpt = document.createElement('option');
+    defaultOpt.value = '';
+    defaultOpt.textContent = '-- Choose Student B response --';
+    sel.appendChild(defaultOpt);
+
+    shuffledBOptions.forEach(opt => {
+      const o = document.createElement('option');
+      o.value = opt.id;
+      o.textContent = opt.text;
+      sel.appendChild(o);
+    });
+
+    sel.onchange = refreshConversationDropdowns;
+
+    const fb = document.createElement('div');
+    fb.className = 'feedback-msg';
+    fb.id = 'fb_conv_' + idx;
+
+    boxB.appendChild(labelB);
+    boxB.appendChild(sel);
+    boxB.appendChild(fb);
+
+    row.appendChild(bubbleA);
+    row.appendChild(boxB);
+    container.appendChild(row);
+  });
+}
+
+function refreshConversationDropdowns() {
+  const selects = Array.from(document.querySelectorAll('.conv-select'));
+  const chosenByRow = {};
+  selects.forEach(s => {
+    if (s.value !== '') chosenByRow[s.dataset.row] = s.value;
+  });
+
+  selects.forEach(s => {
+    const myRow = parseInt(s.dataset.row, 10);
+    // Cross out in subsequent dropdowns (and any other dropdowns) options already chosen
+    const usedElsewhere = new Set();
+    Object.keys(chosenByRow).forEach(r => {
+      if (parseInt(r, 10) !== myRow) {
+        usedElsewhere.add(chosenByRow[r]);
+      }
+    });
+
+    Array.from(s.options).forEach(opt => {
+      if (opt.value === '') return;
+      const origObj = shuffledBOptions.find(x => String(x.id) === opt.value);
+      if (usedElsewhere.has(opt.value)) {
+        opt.disabled = true;
+        opt.textContent = '✖ ' + origObj.text;
+      } else {
+        opt.disabled = false;
+        opt.textContent = origObj.text;
+      }
+    });
+  });
+}
+
+function checkActivity3() {
+  if (checkedActivities[3]) return;
+  let score = 0;
+  conversationPairs.forEach((pair, idx) => {
+    const sel = document.getElementById('conv_sel_' + idx);
+    const fb = document.getElementById('fb_conv_' + idx);
+    sel.disabled = true;
+    if (sel.value !== '' && parseInt(sel.value, 10) === idx) {
+      score++;
+      fb.className = 'feedback-msg correct';
+      fb.textContent = '✅ Correct!';
+    } else {
+      fb.className = 'feedback-msg incorrect';
+      fb.textContent = '❌ Correct response: "' + pair.b + '"';
+    }
+  });
+  checkedActivities[3] = true;
+  activityScores[3] = Math.round((score / conversationPairs.length) * 100);
+  document.getElementById('checkBtn3').disabled = true;
+  updateProgress();
+}
+
+/* =========================================================
+   ACTIVITY 4: 40 FLASHCARDS (NUMBERS 20 - 100)
+   ========================================================= */
+function numberToWords(n) {
+  const ones = ['','one','two','three','four','five','six','seven','eight','nine'];
+  const tens = ['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+  if (n === 100) return 'one hundred';
+  const t = Math.floor(n / 10);
+  const o = n % 10;
+  return o === 0 ? tens[t] : `${tens[t]}-${ones[o]}`;
+}
+
+let flashcards = [];
+let fcIndex = 0;
+const practicedCards = new Set();
+
+function initFlashcards() {
+  // 40 distinct numbers from 20 to 100 including all multiples of 10 + 31 other numbers
+  const nums = new Set([20, 30, 40, 50, 60, 70, 80, 90, 100]);
+  while (nums.size < 40) {
+    const r = Math.floor(Math.random() * 81) + 20;
+    nums.add(r);
+  }
+  flashcards = Array.from(nums).map(n => ({ num: n, word: numberToWords(n) }));
+  shuffleFlashcards(false);
+}
+
+function shuffleFlashcards(announce = true) {
+  for (let i = flashcards.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [flashcards[i], flashcards[j]] = [flashcards[j], flashcards[i]];
+  }
+  fcIndex = 0;
+  renderFlashcard();
+  if (announce) speakCurrentFlashcard();
+}
+
+function renderFlashcard() {
+  const card = flashcards[fcIndex];
+  document.getElementById('flashcardStage').classList.remove('flipped');
+  document.getElementById('fcNumber').textContent = card.num;
+  document.getElementById('fcWord').textContent = card.word;
+  document.getElementById('fcCounter').textContent = fcIndex + 1;
+  practicedCards.add(card.num);
+  document.getElementById('fcPracticedCount').textContent = practicedCards.size;
+}
+
+function flipFlashcard() {
+  document.getElementById('flashcardStage').classList.toggle('flipped');
+}
+
+function nextFlashcard() {
+  fcIndex = (fcIndex + 1) % flashcards.length;
+  renderFlashcard();
+}
+
+function prevFlashcard() {
+  fcIndex = (fcIndex - 1 + flashcards.length) % flashcards.length;
+  renderFlashcard();
+}
+
+function speakCurrentFlashcard() {
+  const card = flashcards[fcIndex];
+  speakText(card.word);
+}
+
+function checkActivity4() {
+  if (checkedActivities[4]) return;
+  checkedActivities[4] = true;
+  const pct = Math.max(50, Math.round((practicedCards.size / 40) * 100));
+  activityScores[4] = pct;
+  const fb = document.getElementById('fb_act4');
+  fb.className = 'feedback-msg correct';
+  fb.textContent = `✅ Vocabulary completed! You practiced ${practicedCards.size} out of 40 flashcards (${pct}%).`;
+  document.getElementById('checkBtn4').disabled = true;
+  updateProgress();
+}
+
+/* =========================================================
+   ACTIVITY 5: DICTATION (8 SENTENCES)
+   ========================================================= */
+const dictationKey = [
+  "I have 20 Gogos.",
+  "Diego has 30 little monsters.",
+  "Mariano wants 40 Gogos.",
+  "We have 50 Gogos in a box.",
+  "Matias has 60 colorful Gogos.",
+  "Jose Pabl has 70 Gogos.",
+  "There are 80 Gogos on the table.",
+  "I want 100 Gogos."
+];
+
+function initActivity5() {
+  const container = document.getElementById('dictationContainer');
+  container.innerHTML = '';
+  dictationKey.forEach((sentence, idx) => {
+    const num = idx + 1;
+    const item = document.createElement('div');
+    item.className = 'dictation-item';
+    item.innerHTML = `
+      <div class="dictation-top">
+        <strong>${num}.</strong>
+        <audio controls src="Audio${num}.mp3"></audio>
+        <button type="button" class="btn btn-audio" onclick="speakText(dictationKey[${idx}])">🔊 Read Aloud</button>
+      </div>
+      <input type="text" id="dict_in_${idx}" class="shiny-input" placeholder="Type sentence ${num} here...">
+      <div class="feedback-msg" id="fb_dict_${idx}"></div>
+    `;
+    container.appendChild(item);
+  });
+}
+
+function normalizeDictation(str) {
+  const mapWords = {
+    'twenty':'20', 'thirty':'30', 'forty':'40', 'fifty':'50',
+    'sixty':'60', 'seventy':'70', 'eighty':'80', 'ninety':'90', 'one hundred':'100'
+  };
+  let s = str.toLowerCase().trim().replace(/[.!?]+$/g, '').replace(/\s+/g, ' ');
+  Object.keys(mapWords).forEach(w => {
+    s = s.replace(new RegExp('\\b' + w + '\\b', 'g'), mapWords[w]);
+  });
+  return s;
+}
+
+function checkActivity5() {
+  if (checkedActivities[5]) return;
+  let score = 0;
+  dictationKey.forEach((ans, idx) => {
+    const inp = document.getElementById('dict_in_' + idx);
+    const fb = document.getElementById('fb_dict_' + idx);
+    inp.disabled = true;
+    const userClean = normalizeDictation(inp.value);
+    const keyClean = normalizeDictation(ans);
+    // Allow Jose Pablo or Jose Pabl on item 6
+    const altKeyClean = idx === 5 ? normalizeDictation("Jose Pablo has 70 Gogos.") : keyClean;
+
+    if (userClean !== '' && (userClean === keyClean || userClean === altKeyClean)) {
+      score++;
+      fb.className = 'feedback-msg correct';
+      fb.textContent = '✅ Correct! ' + ans;
+    } else {
+      fb.className = 'feedback-msg incorrect';
+      fb.textContent = '❌ Correct answer: ' + ans;
+    }
+  });
+  checkedActivities[5] = true;
+  activityScores[5] = Math.round((score / dictationKey.length) * 100);
+  document.getElementById('checkBtn5').disabled = true;
+  updateProgress();
+}
+
+/* =========================================================
+   ACTIVITY 6: 28-SQUARE DRAG & DROP PUZZLE (7x4) USING IMAGE5
+   ========================================================= */
+let puzzleImg = new Image();
+let puzzleImgLoaded = false;
+let puzzlePieces = [];
+const COLS = 7, ROWS = 4; // 7 * 4 = 28 squares
+let draggingPiece = null;
+let dragStartX = 0, dragStartY = 0;
+let dragOffsetX = 0, dragOffsetY = 0;
+let puzzleSeconds = 0;
+let puzzleInterval = null;
+
+function setupPuzzleImage() {
+  const candidates = ['Image5.png', 'Image5.jpg', 'Image5.jpeg', 'Image5.webp', 'image5.png', 'image5.jpg'];
+  let attempt = 0;
+
+  function tryNext() {
+    if (attempt >= candidates.length) {
+      // Fallback only if no local Image5 file exists in folder
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="700" height="400" viewBox="0 0 700 400">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#38bdf8"/>
+            <stop offset="50%" stop-color="#818cf8"/>
+            <stop offset="100%" stop-color="#f472b6"/>
+          </linearGradient>
+        </defs>
+        <rect width="700" height="400" fill="url(#bg)"/>
+        <circle cx="150" cy="140" r="65" fill="#facc15" stroke="#1e293b" stroke-width="6"/>
+        <circle cx="132" cy="128" r="10" fill="#1e293b"/><circle cx="168" cy="128" r="10" fill="#1e293b"/>
+        <path d="M125 160 Q150 185 175 160" stroke="#1e293b" stroke-width="6" fill="none"/>
+        <rect x="290" y="80" width="120" height="120" rx="24" fill="#4ade80" stroke="#1e293b" stroke-width="6"/>
+        <circle cx="330" cy="125" r="12" fill="#fff"/><circle cx="370" cy="125" r="12" fill="#fff"/>
+        <circle cx="330" cy="125" r="5" fill="#000"/><circle cx="370" cy="125" r="5" fill="#000"/>
+        <polygon points="550,75 615,195 485,195" fill="#fb7185" stroke="#1e293b" stroke-width="6"/>
+        <text x="350" y="290" font-family="Arial, sans-serif" font-size="44" font-weight="900" fill="#ffffff" stroke="#1e293b" stroke-width="2" text-anchor="middle">GOGO'S CRAZY BONES (Image5)</text>
+        <text x="350" y="345" font-family="Arial, sans-serif" font-size="28" font-weight="bold" fill="#fef08a" text-anchor="middle">20 • 30 • 40 • 50 • 60 • 70 • 80 • 90 • 100</text>
+      </svg>`;
+      puzzleImg.onload = () => {
+        puzzleImgLoaded = true;
+        document.getElementById('targetPuzzleImg').src = puzzleImg.src;
+        initPuzzle(false);
+      };
+      puzzleImg.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      return;
+    }
+
+    const src = candidates[attempt++];
+    const testImg = new Image();
+    testImg.onload = () => {
+      puzzleImg = testImg;
+      puzzleImgLoaded = true;
+      document.getElementById('targetPuzzleImg').src = src;
+      initPuzzle(false);
+    };
+    testImg.onerror = tryNext;
+    testImg.src = src;
+  }
+
+  tryNext();
+}
+
+function initPuzzle(restartTimer) {
+  const canvas = document.getElementById('puzzleCanvas');
+
+  // Match canvas aspect ratio to Image5's natural proportions so every square aligns cleanly
+  if (puzzleImgLoaded && puzzleImg.naturalWidth > 0 && puzzleImg.naturalHeight > 0) {
+    const targetW = 700;
+    const ratio = puzzleImg.naturalHeight / puzzleImg.naturalWidth;
+    const rawH = Math.round(targetW * ratio);
+    // Ensure height is cleanly divisible by ROWS (4) and width by COLS (7) for pixel-exact alignment
+    canvas.width = Math.round(targetW / COLS) * COLS;
+    canvas.height = Math.max(280, Math.round(rawH / ROWS) * ROWS);
+  }
+
+  const pw = canvas.width / COLS;
+  const ph = canvas.height / ROWS;
+  puzzlePieces = [];
+
+  // Create 28 grid slot coordinates and shuffle initial positions cleanly inside the canvas
+  const slots = [];
+  for (let r = 0; r < ROWS; r++) {
+    for (let c = 0; c < COLS; c++) {
+      slots.push({ x: c * pw, y: r * ph });
+    }
+  }
+  const shuffledSlots = [...slots];
+  for (let i = shuffledSlots.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffledSlots[i], shuffledSlots[j]] = [shuffledSlots[j], shuffledSlots[i]];
+  }
+  // Guarantee pieces don't all start pre-solved
+  if (shuffledSlots.every((s, idx) => s.x === slots[idx].x && s.y === slots[idx].y)) {
+    shuffledSlots.reverse();
+  }
+
+  let idx = 0;
+  for (let r = 0; r < ROWS; r++) {
+    for (let c = 0; c < COLS; c++) {
+      const startPos = shuffledSlots[idx];
+      puzzlePieces.push({
+        id: idx,
+        col: c,
+        row: r,
+        targetX: c * pw,
+        targetY: r * ph,
+        x: startPos.x,
+        y: startPos.y,
+        w: pw,
+        h: ph,
+        locked: false
+      });
+      idx++;
+    }
+  }
+
+  // Shuffle render order
+  puzzlePieces.sort(() => Math.random() - 0.5);
+
+  if (puzzleInterval) clearInterval(puzzleInterval);
+  puzzleSeconds = 0;
+  updateTimerDisplay();
+  puzzleInterval = setInterval(() => {
+    if (currentSection === 6 && !checkedActivities[6]) {
+      puzzleSeconds++;
+      updateTimerDisplay();
+    }
+  }, 1000);
+
+  updatePuzzleCount();
+  drawPuzzle();
+}
+
+function updateTimerDisplay() {
+  const mins = String(Math.floor(puzzleSeconds / 60)).padStart(2, '0');
+  const secs = String(puzzleSeconds % 60).padStart(2, '0');
+  document.getElementById('puzzleTimer').textContent = `${mins}:${secs}`;
+}
+
+function updatePuzzleCount() {
+  const matched = puzzlePieces.filter(p => p.locked).length;
+  document.getElementById('puzzleMatchedCount').textContent = matched;
+}
+
+function drawPuzzle() {
+  const canvas = document.getElementById('puzzleCanvas');
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  if (!puzzleImgLoaded) return;
+
+  // Faint target guide image underneath
+  ctx.save();
+  ctx.globalAlpha = 0.22;
+  ctx.drawImage(puzzleImg, 0, 0, canvas.width, canvas.height);
+  ctx.restore();
+
+  const pw = canvas.width / COLS;
+  const ph = canvas.height / ROWS;
+
+  // Draw crisp 7x4 alignment grid lines
+  ctx.strokeStyle = 'rgba(0, 168, 255, 0.55)';
+  ctx.lineWidth = 1.5;
+  for (let r = 0; r <= ROWS; r++) {
+    ctx.beginPath(); ctx.moveTo(0, r * ph); ctx.lineTo(canvas.width, r * ph); ctx.stroke();
+  }
+  for (let c = 0; c <= COLS; c++) {
+    ctx.beginPath(); ctx.moveTo(c * pw, 0); ctx.lineTo(c * pw, canvas.height); ctx.stroke();
+  }
+
+  const imgW = puzzleImg.naturalWidth || puzzleImg.width;
+  const imgH = puzzleImg.naturalHeight || puzzleImg.height;
+  const sxUnit = imgW / COLS;
+  const syUnit = imgH / ROWS;
+
+  // Draw locked aligned pieces flush first, then unlocked draggable pieces on top
+  const ordered = [...puzzlePieces].sort((a, b) => (a.locked === b.locked ? 0 : a.locked ? -1 : 1));
+  ordered.forEach(p => {
+    ctx.drawImage(
+      puzzleImg,
+      p.col * sxUnit, p.row * syUnit, sxUnit, syUnit,
+      Math.round(p.x), Math.round(p.y), Math.ceil(p.w), Math.ceil(p.h)
+    );
+    if (p.locked) {
+      ctx.strokeStyle = 'rgba(22, 163, 74, 0.45)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(Math.round(p.x) + 0.5, Math.round(p.y) + 0.5, Math.ceil(p.w) - 1, Math.ceil(p.h) - 1);
+    } else {
+      ctx.strokeStyle = p === draggingPiece ? '#ff5722' : '#00a8ff';
+      ctx.lineWidth = p === draggingPiece ? 3 : 2;
+      ctx.strokeRect(Math.round(p.x) + 1, Math.round(p.y) + 1, Math.ceil(p.w) - 2, Math.ceil(p.h) - 2);
+    }
+  });
+}
+
+function getCanvasCoords(canvas, evt) {
+  const rect = canvas.getBoundingClientRect();
+  const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+  const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+  return {
+    x: (clientX - rect.left) * (canvas.width / rect.width),
+    y: (clientY - rect.top) * (canvas.height / rect.height)
+  };
+}
+
+(function attachPuzzleEvents() {
+  const canvas = document.getElementById('puzzleCanvas');
+
+  function onDown(e) {
+    if (checkedActivities[6]) return;
+    e.preventDefault();
+    const pos = getCanvasCoords(canvas, e);
+    for (let i = puzzlePieces.length - 1; i >= 0; i--) {
+      const p = puzzlePieces[i];
+      if (!p.locked && pos.x >= p.x && pos.x <= p.x + p.w && pos.y >= p.y && pos.y <= p.y + p.h) {
+        draggingPiece = p;
+        dragStartX = p.x;
+        dragStartY = p.y;
+        dragOffsetX = pos.x - p.x;
+        dragOffsetY = pos.y - p.y;
+        puzzlePieces.splice(i, 1);
+        puzzlePieces.push(p);
+        drawPuzzle();
+        break;
+      }
+    }
+  }
+
+  function onMove(e) {
+    if (!draggingPiece) return;
+    e.preventDefault();
+    const pos = getCanvasCoords(canvas, e);
+    draggingPiece.x = Math.max(0, Math.min(canvas.width - draggingPiece.w, pos.x - dragOffsetX));
+    draggingPiece.y = Math.max(0, Math.min(canvas.height - draggingPiece.h, pos.y - dragOffsetY));
+    drawPuzzle();
+  }
+
+  function onUp() {
+    if (!draggingPiece) return;
+
+    // Determine target grid cell where the piece is dropped
+    const centerX = draggingPiece.x + draggingPiece.w / 2;
+    const centerY = draggingPiece.y + draggingPiece.h / 2;
+    const dropCol = Math.max(0, Math.min(COLS - 1, Math.floor(centerX / draggingPiece.w)));
+    const dropRow = Math.max(0, Math.min(ROWS - 1, Math.floor(centerY / draggingPiece.h)));
+    const destX = dropCol * draggingPiece.w;
+    const destY = dropRow * draggingPiece.h;
+
+    // Check if another piece currently occupies (destX, destY)
+    const occupant = puzzlePieces.find(
+      p => p !== draggingPiece && Math.abs(p.x - destX) < 1 && Math.abs(p.y - destY) < 1
+    );
+
+    if (occupant && occupant.locked) {
+      // Cannot displace an already-solved locked piece; return dragged piece to its previous spot
+      draggingPiece.x = dragStartX;
+      draggingPiece.y = dragStartY;
+    } else {
+      // Move the piece at the bottom of the drop cell to the previous place of the dragged piece
+      if (occupant) {
+        occupant.x = dragStartX;
+        occupant.y = dragStartY;
+        if (Math.abs(occupant.x - occupant.targetX) < 1 && Math.abs(occupant.y - occupant.targetY) < 1) {
+          occupant.x = occupant.targetX;
+          occupant.y = occupant.targetY;
+          occupant.locked = true;
+        }
+      }
+
+      draggingPiece.x = destX;
+      draggingPiece.y = destY;
+      if (Math.abs(draggingPiece.x - draggingPiece.targetX) < 1 && Math.abs(draggingPiece.y - draggingPiece.targetY) < 1) {
+        draggingPiece.x = draggingPiece.targetX;
+        draggingPiece.y = draggingPiece.targetY;
+        draggingPiece.locked = true;
+      }
+      updatePuzzleCount();
+    }
+
+    draggingPiece = null;
+    drawPuzzle();
+  }
+
+  canvas.addEventListener('mousedown', onDown);
+  window.addEventListener('mousemove', onMove);
+  window.addEventListener('mouseup', onUp);
+
+  canvas.addEventListener('touchstart', onDown, { passive: false });
+  window.addEventListener('touchmove', onMove, { passive: false });
+  window.addEventListener('touchend', onUp);
+})();
+
+function checkActivity6() {
+  if (checkedActivities[6]) return;
+  checkedActivities[6] = true;
+  const matched = puzzlePieces.filter(p => p.locked).length;
+  const pct = Math.round((matched / 28) * 100);
+  activityScores[6] = pct;
+  const fb = document.getElementById('fb_act6');
+  fb.className = matched === 28 ? 'feedback-msg correct' : 'feedback-msg incorrect';
+  fb.textContent = matched === 28
+    ? `✅ Amazing! You aligned all 28 squares in ${document.getElementById('puzzleTimer').textContent}!`
+    : `You aligned ${matched} out of 28 squares (${pct}%).`;
+  document.getElementById('checkBtn6').disabled = true;
+  updateProgress();
+}
+
+/* =========================================================
+   ACTIVITY 7: READING COMPREHENSION
+   ========================================================= */
+const storyText = "My name is Ben. I am seven years old. I am in first grade. I love Gogos! Gogos are small, colorful toys. They look like funny monsters and animals. I have 40 Gogos. My favorite Gogo is red. It has big eyes and a funny face. Every day, I take my Gogos to school. I play with my friends at recess. My friend Tom has 30 Gogos. My friend Sam has 20 Gogos. We put our Gogos on the ground. We push them with our fingers. We try to hit the other Gogos. Sometimes I win. Sometimes I lose. That is okay! I keep my Gogos in a blue box. I love my Gogos because they are fun to play with!";
+
+const readingMCQs = [
+  {
+    q: "1. How old is Ben?",
+    options: ["A) Eight years old", "B) Seven years old", "C) Six years old", "D) Nine years old"],
+    answer: 1
+  },
+  {
+    q: "2. How many Gogos does Ben have?",
+    options: ["A) 20", "B) 50", "C) 30", "D) 40"],
+    answer: 3
+  },
+  {
+    q: "3. What color is Ben's favorite Gogo?",
+    options: ["A) Red", "B) Blue", "C) Green", "D) Yellow"],
+    answer: 0
+  },
+  {
+    q: "4. Where does Ben keep his Gogos?",
+    options: ["A) In his school bag", "B) Under his bed", "C) In a blue box", "D) On his desk"],
+    answer: 2
+  }
+];
+
+function initActivity7() {
+  const container = document.getElementById('readingQuestionsContainer');
+  container.innerHTML = '';
+  readingMCQs.forEach((item, qIdx) => {
+    const card = document.createElement('div');
+    card.className = 'mcq-card';
+    let optsHtml = '';
+    item.options.forEach((optText, oIdx) => {
+      optsHtml += `
+        <label class="mcq-option">
+          <input type="radio" name="mcq_${qIdx}" value="${oIdx}">
+          <span>${optText}</span>
+        </label>
+      `;
+    });
+    card.innerHTML = `
+      <div style="font-weight:800; font-size:1.05rem;">${item.q}</div>
+      ${optsHtml}
+      <div class="feedback-msg" id="fb_mcq_${qIdx}"></div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function checkActivity7() {
+  if (checkedActivities[7]) return;
+  let score = 0;
+  readingMCQs.forEach((item, qIdx) => {
+    const radios = document.querySelectorAll(`input[name="mcq_${qIdx}"]`);
+    let chosen = -1;
+    radios.forEach(r => {
+      if (r.checked) chosen = parseInt(r.value, 10);
+      r.disabled = true;
+    });
+    const fb = document.getElementById('fb_mcq_' + qIdx);
+    if (chosen === item.answer) {
+      score++;
+      fb.className = 'feedback-msg correct';
+      fb.textContent = '✅ Correct! ' + item.options[item.answer];
+    } else {
+      fb.className = 'feedback-msg incorrect';
+      fb.textContent = '❌ Correct answer: ' + item.options[item.answer];
+    }
+  });
+  checkedActivities[7] = true;
+  activityScores[7] = Math.round((score / readingMCQs.length) * 100);
+  document.getElementById('checkBtn7').disabled = true;
+  updateProgress();
+}
+
+/* =========================================================
+   ACTIVITY 8: SYNTAX (10 A1 SENTENCES DRAG & DROP)
+   ========================================================= */
+const syntaxSentences = [
+  "I have twenty colorful Gogos.",
+  "She buys thirty small toys.",
+  "We count forty red Gogos.",
+  "He puts fifty Gogos in a box.",
+  "They see sixty funny monsters.",
+  "My friend has seventy blue Gogos.",
+  "There are eighty Gogos on the desk.",
+  "Anna collects ninety yellow Gogos.",
+  "One hundred Gogos are in my bag.",
+  "Gogo toys cost twenty-five dollars."
+];
+
+function initActivity8() {
+  const container = document.getElementById('syntaxContainer');
+  container.innerHTML = '';
+
+  syntaxSentences.forEach((sentence, idx) => {
+    const words = sentence.split(' ');
+    const shuffled = [...words].sort(() => Math.random() - 0.5);
+
+    const card = document.createElement('div');
+    card.className = 'syntax-card';
+    card.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <strong>Sentence ${idx + 1}:</strong>
+        <button type="button" class="btn btn-audio" onclick="speakText(syntaxSentences[${idx}])">🔊 Hear Complete Sentence</button>
+      </div>
+      <div class="syntax-dropzone" id="syn_drop_${idx}" data-idx="${idx}"></div>
+      <div class="syntax-bank" id="syn_bank_${idx}" data-idx="${idx}"></div>
+      <div class="feedback-msg" id="fb_syn_${idx}"></div>
+    `;
+    container.appendChild(card);
+
+    const dropzone = card.querySelector('.syntax-dropzone');
+    const bank = card.querySelector('.syntax-bank');
+
+    [dropzone, bank].forEach(zone => {
+      zone.addEventListener('dragover', e => e.preventDefault());
+      zone.addEventListener('drop', e => {
+        e.preventDefault();
+        if (checkedActivities[8]) return;
+        const tileId = e.dataTransfer.getData('text/plain');
+        const tile = document.getElementById(tileId);
+        if (tile && tile.dataset.sentenceIdx === String(idx)) {
+          zone.appendChild(tile);
+        }
+      });
+    });
+
+    shuffled.forEach((w, wIdx) => {
+      const tile = document.createElement('div');
+      tile.className = 'word-tile';
+      tile.id = `tile_${idx}_${wIdx}`;
+      tile.textContent = w;
+      tile.draggable = true;
+      tile.dataset.sentenceIdx = idx;
+
+      tile.addEventListener('dragstart', e => {
+        if (checkedActivities[8]) { e.preventDefault(); return; }
+        e.dataTransfer.setData('text/plain', tile.id);
+      });
+
+      // Also support tap/click to move between bank and dropzone (great for phones/tablets)
+      tile.addEventListener('click', () => {
+        if (checkedActivities[8]) return;
+        if (tile.parentElement === bank) {
+          dropzone.appendChild(tile);
+        } else {
+          bank.appendChild(tile);
+        }
+      });
+
+      bank.appendChild(tile);
+    });
+  });
+}
+
+function checkActivity8() {
+  if (checkedActivities[8]) return;
+  let score = 0;
+  syntaxSentences.forEach((ans, idx) => {
+    const dropzone = document.getElementById('syn_drop_' + idx);
+    const built = Array.from(dropzone.children).map(el => el.textContent).join(' ');
+    const fb = document.getElementById('fb_syn_' + idx);
+    if (built === ans) {
+      score++;
+      fb.className = 'feedback-msg correct';
+      fb.textContent = '✅ Correct! ' + ans;
+    } else {
+      fb.className = 'feedback-msg incorrect';
+      fb.textContent = '❌ Correct order: ' + ans;
+    }
+  });
+  checkedActivities[8] = true;
+  activityScores[8] = Math.round((score / syntaxSentences.length) * 100);
+  document.getElementById('checkBtn8').disabled = true;
+  updateProgress();
+}
+
+/* =========================================================
+   ACTIVITY 9: INTERACTIVE DIGITAL COLORING BOOK
+   ========================================================= */
+const paletteColors = [
+  { name: 'Red', hex: '#ef4444' },
+  { name: 'Orange', hex: '#f97316' },
+  { name: 'Yellow', hex: '#facc15' },
+  { name: 'Green', hex: '#22c55e' },
+  { name: 'Light Blue', hex: '#38bdf8' },
+  { name: 'Dark Blue', hex: '#1d4ed8' },
+  { name: 'Purple', hex: '#9333ea' },
+  { name: 'Pink', hex: '#ec4899' },
+  { name: 'Brown', hex: '#854d0e' },
+  { name: 'Black', hex: '#111827' }
+];
+
+let colState = {
+  tool: 'pencil',
+  size: 'medium',
+  color: '#ef4444',
+  colorName: 'Red',
+  zoom: 1,
+  drawing: false,
+  lastX: 0,
+  lastY: 0,
+  activeMask: null,
+  outlineMask: null,
+  history: [],
+  redoStack: [],
+  strokesMade: 0
+};
+
+const CW = 600, CH = 480;
+
+function initColoringBook() {
+  // Build 10 swatch buttons
+  const wrap = document.getElementById('paletteWrap');
+  wrap.innerHTML = '';
+  paletteColors.forEach((c, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'swatch-btn' + (idx === 0 ? ' active' : '');
+    btn.style.backgroundColor = c.hex;
+    btn.title = c.name;
+    btn.onclick = () => {
+      document.querySelectorAll('.swatch-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      colState.color = c.hex;
+      colState.colorName = c.name;
+      const badge = document.getElementById('currentColorName');
+      badge.textContent = c.name;
+      badge.style.backgroundColor = c.hex;
+      badge.style.color = (c.name === 'Yellow' || c.name === 'Light Blue') ? '#111827' : '#ffffff';
+      document.getElementById('colEncourage').textContent = `🎨 Selected ${c.name}! Keep coloring!`;
+    };
+    wrap.appendChild(btn);
+  });
+
+  // Load Image6 outline into protected Layer 1 (outlineLayerCanvas)
+  const img = new Image();
+  img.crossOrigin = 'anonymous';
+  img.onload = () => prepareOutlineLayer(img);
+  img.onerror = () => {
+    if (img.dataset.triedJpg !== '1') {
+      img.dataset.triedJpg = '1';
+      img.src = 'Image6.jpg';
+      return;
+    }
+    // Crisp black-and-white Gogo Crazy Bone coloring illustration fallback
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="480" viewBox="0 0 600 480">
+      <rect width="600" height="480" fill="#ffffff"/>
+      <!-- Frame -->
+      <rect x="20" y="20" width="560" height="440" rx="24" fill="#ffffff" stroke="#000000" stroke-width="6"/>
+      <!-- Gogo Character Body -->
+      <path d="M190,140 Q300,70 410,140 L430,340 Q300,390 170,340 Z" fill="#ffffff" stroke="#000000" stroke-width="7"/>
+      <!-- Crown / Spikes -->
+      <polygon points="220,115 245,55 275,105" fill="#ffffff" stroke="#000000" stroke-width="6"/>
+      <polygon points="275,105 300,45 325,105" fill="#ffffff" stroke="#000000" stroke-width="6"/>
+      <polygon points="325,105 355,55 380,115" fill="#ffffff" stroke="#000000" stroke-width="6"/>
+      <!-- Big Eyes -->
+      <circle cx="250" cy="195" r="36" fill="#ffffff" stroke="#000000" stroke-width="6"/>
+      <circle cx="350" cy="195" r="36" fill="#ffffff" stroke="#000000" stroke-width="6"/>
+      <circle cx="255" cy="195" r="12" fill="#000000"/>
+      <circle cx="345" cy="195" r="12" fill="#000000"/>
+      <!-- Funny Mouth -->
+      <path d="M225,265 Q300,325 375,265 Z" fill="#ffffff" stroke="#000000" stroke-width="6"/>
+      <rect x="275" y="265" width="22" height="22" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+      <rect x="303" y="265" width="22" height="22" fill="#ffffff" stroke="#000000" stroke-width="4"/>
+      <!-- Arms & Feet -->
+      <ellipse cx="145" cy="240" rx="28" ry="45" fill="#ffffff" stroke="#000000" stroke-width="6"/>
+      <ellipse cx="455" cy="240" rx="28" ry="45" fill="#ffffff" stroke="#000000" stroke-width="6"/>
+      <ellipse cx="235" cy="385" rx="42" ry="24" fill="#ffffff" stroke="#000000" stroke-width="6"/>
+      <ellipse cx="365" cy="385" rx="42" ry="24" fill="#ffffff" stroke="#000000" stroke-width="6"/>
+      <!-- Stars -->
+      <circle cx="95" cy="100" r="24" fill="#ffffff" stroke="#000000" stroke-width="5"/>
+      <circle cx="505" cy="100" r="24" fill="#ffffff" stroke="#000000" stroke-width="5"/>
+    </svg>`;
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  };
+  img.src = 'Image6.png';
+
+  attachColoringEvents();
+}
+
+function prepareOutlineLayer(img) {
+  const outCanvas = document.getElementById('outlineLayerCanvas');
+  const outCtx = outCanvas.getContext('2d');
+  outCtx.clearRect(0, 0, CW, CH);
+
+  // Fit maintaining aspect ratio
+  const scale = Math.min(CW / img.width, CH / img.height);
+  const drawW = img.width * scale;
+  const drawH = img.height * scale;
+  const offX = (CW - drawW) / 2;
+  const offY = (CH - drawH) / 2;
+
+  outCtx.drawImage(img, offX, offY, drawW, drawH);
+
+  // Convert white pixels to transparent on Layer 1 so Layer 2 colors underneath shine through!
+  const imgData = outCtx.getImageData(0, 0, CW, CH);
+  const d = imgData.data;
+  const mask = new Uint8Array(CW * CH); // 1 = black outline boundary, 0 = fillable region
+
+  for (let i = 0; i < d.length; i += 4) {
+    const brightness = (d[i] + d[i+1] + d[i+2]) / 3;
+    const pIdx = i / 4;
+    if (brightness < 145 && d[i+3] > 128) {
+      // Keep crisp black outline
+      d[i] = 0; d[i+1] = 0; d[i+2] = 0; d[i+3] = 255;
+      mask[pIdx] = 1;
+    } else {
+      // Transparent so coloring layer underneath is visible
+      d[i+3] = 0;
+      mask[pIdx] = 0;
+    }
+  }
+  outCtx.putImageData(imgData, 0, 0);
+  colState.outlineMask = mask;
+
+  // Initialize white base on Layer 2
+  const colCanvas = document.getElementById('colorLayerCanvas');
+  const colCtx = colCanvas.getContext('2d');
+  colCtx.fillStyle = '#ffffff';
+  colCtx.fillRect(0, 0, CW, CH);
+  saveColHistory();
+}
+
+// Flood-fill segmentation mask to isolate enclosed region at (startX, startY)
+function computeRegionMask(startX, startY) {
+  const x0 = Math.floor(startX), y0 = Math.floor(startY);
+  if (x0 < 0 || x0 >= CW || y0 < 0 || y0 >= CH) return null;
+  if (colState.outlineMask[y0 * CW + x0] === 1) return null;
+
+  const region = new Uint8Array(CW * CH);
+  const stack = [y0 * CW + x0];
+  region[y0 * CW + x0] = 1;
+
+  while (stack.length > 0) {
+    const idx = stack.pop();
+    const x = idx % CW;
+    const y = (idx - x) / CW;
+
+    if (x > 0 && !region[idx - 1] && !colState.outlineMask[idx - 1]) {
+      region[idx - 1] = 1; stack.push(idx - 1);
+    }
+    if (x < CW - 1 && !region[idx + 1] && !colState.outlineMask[idx + 1]) {
+      region[idx + 1] = 1; stack.push(idx + 1);
+    }
+    if (y > 0 && !region[idx - CW] && !colState.outlineMask[idx - CW]) {
+      region[idx - CW] = 1; stack.push(idx - CW);
+    }
+    if (y < CH - 1 && !region[idx + CW] && !colState.outlineMask[idx + CW]) {
+      region[idx + CW] = 1; stack.push(idx + CW);
+    }
+  }
+  return region;
+}
+
+function hexToRgb(hex) {
+  const num = parseInt(hex.slice(1), 16);
+  return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+}
+
+function getStrokeRadius() {
+  const map = {
+    pencil: { small: 2, medium: 5, large: 10 },
+    brush: { small: 8, medium: 16, large: 26 },
+    eraser: { small: 8, medium: 16, large: 28 }
+  };
+  return (map[colState.tool] || map.pencil)[colState.size];
+}
+
+// Apply stroke strictly inside the active enclosed region mask on Layer 2
+function paintConstrainedSegment(x1, y1, x2, y2) {
+  if (!colState.activeMask) return;
+  const colCanvas = document.getElementById('colorLayerCanvas');
+  const ctx = colCanvas.getContext('2d');
+  const imgData = ctx.getImageData(0, 0, CW, CH);
+  const d = imgData.data;
+
+  const rgb = colState.tool === 'eraser' ? { r: 255, g: 255, b: 255 } : hexToRgb(colState.color);
+  const radius = getStrokeRadius();
+  const rSq = radius * radius;
+  const steps = Math.max(1, Math.ceil(Math.hypot(x2 - x1, y2 - y1)));
+
+  for (let s = 0; s <= steps; s++) {
+    const cx = Math.round(x1 + ((x2 - x1) * s) / steps);
+    const cy = Math.round(y1 + ((y2 - y1) * s) / steps);
+    const minX = Math.max(0, cx - radius);
+    const maxX = Math.min(CW - 1, cx + radius);
+    const minY = Math.max(0, cy - radius);
+    const maxY = Math.min(CH - 1, cy + radius);
+
+    for (let y = minY; y <= maxY; y++) {
+      const dy = y - cy;
+      for (let x = minX; x <= maxX; x++) {
+        const dx = x - cx;
+        if (dx * dx + dy * dy <= rSq) {
+          const pIdx = y * CW + x;
+          if (colState.activeMask[pIdx] === 1 && colState.outlineMask[pIdx] === 0) {
+            const off = pIdx * 4;
+            d[off] = rgb.r;
+            d[off + 1] = rgb.g;
+            d[off + 2] = rgb.b;
+            d[off + 3] = 255;
+          }
+        }
+      }
+    }
+  }
+  ctx.putImageData(imgData, 0, 0);
+}
+
+function fillEnclosedRegion(x, y) {
+  const mask = computeRegionMask(x, y);
+  if (!mask) return;
+  const colCanvas = document.getElementById('colorLayerCanvas');
+  const ctx = colCanvas.getContext('2d');
+  const imgData = ctx.getImageData(0, 0, CW, CH);
+  const d = imgData.data;
+  const rgb = hexToRgb(colState.color);
+
+  for (let i = 0; i < mask.length; i++) {
+    if (mask[i] === 1 && colState.outlineMask[i] === 0) {
+      const off = i * 4;
+      d[off] = rgb.r;
+      d[off + 1] = rgb.g;
+      d[off + 2] = rgb.b;
+      d[off + 3] = 255;
+    }
+  }
+  ctx.putImageData(imgData, 0, 0);
+  colState.strokesMade++;
+  saveColHistory();
+}
+
+function attachColoringEvents() {
+  const prevCanvas = document.getElementById('previewLayerCanvas');
+
+  function startDraw(e) {
+    e.preventDefault();
+    const pos = getCanvasCoords(prevCanvas, e);
+    if (colState.tool === 'fill') {
+      fillEnclosedRegion(pos.x, pos.y);
+      return;
+    }
+    colState.drawing = true;
+    colState.lastX = pos.x;
+    colState.lastY = pos.y;
+    colState.activeMask = computeRegionMask(pos.x, pos.y);
+    paintConstrainedSegment(pos.x, pos.y, pos.x, pos.y);
+  }
+
+  function moveDraw(e) {
+    const pos = getCanvasCoords(prevCanvas, e);
+    // Draw brush preview ring on Layer 3
+    const pCtx = prevCanvas.getContext('2d');
+    pCtx.clearRect(0, 0, CW, CH);
+    pCtx.beginPath();
+    pCtx.arc(pos.x, pos.y, colState.tool === 'fill' ? 6 : getStrokeRadius(), 0, Math.PI * 2);
+    pCtx.strokeStyle = colState.tool === 'eraser' ? '#64748b' : colState.color;
+    pCtx.lineWidth = 2;
+    pCtx.stroke();
+
+    if (!colState.drawing) return;
+    e.preventDefault();
+    paintConstrainedSegment(colState.lastX, colState.lastY, pos.x, pos.y);
+    colState.lastX = pos.x;
+    colState.lastY = pos.y;
+  }
+
+  function endDraw() {
+    if (colState.drawing) {
+      colState.drawing = false;
+      colState.activeMask = null;
+      colState.strokesMade++;
+      saveColHistory();
+    }
+  }
+
+  prevCanvas.addEventListener('mousedown', startDraw);
+  prevCanvas.addEventListener('mousemove', moveDraw);
+  window.addEventListener('mouseup', endDraw);
+
+  prevCanvas.addEventListener('touchstart', startDraw, { passive: false });
+  prevCanvas.addEventListener('touchmove', moveDraw, { passive: false });
+  window.addEventListener('touchend', endDraw);
+}
+
+function selectColTool(t) {
+  colState.tool = t;
+  document.querySelectorAll('.tool-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tool-' + t).classList.add('active');
+  updateToolLabel();
+}
+
+function selectColSize(s) {
+  colState.size = s;
+  document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('size-' + s).classList.add('active');
+  updateToolLabel();
+}
+
+function updateToolLabel() {
+  const tNames = { pencil: 'Pencil', brush: 'Brush', fill: 'Fill Bucket', eraser: 'Eraser' };
+  const sNames = { small: 'Thin', medium: 'Med', large: 'Thick' };
+  document.getElementById('activeToolLabel').textContent = `${tNames[colState.tool]} (${sNames[colState.size]})`;
+}
+
+function saveColHistory() {
+  const colCanvas = document.getElementById('colorLayerCanvas');
+  const ctx = colCanvas.getContext('2d');
+  colState.history.push(ctx.getImageData(0, 0, CW, CH));
+  if (colState.history.length > 25) colState.history.shift();
+  colState.redoStack = [];
+}
+
+function colUndo() {
+  if (colState.history.length <= 1) return;
+  const current = colState.history.pop();
+  colState.redoStack.push(current);
+  const prev = colState.history[colState.history.length - 1];
+  document.getElementById('colorLayerCanvas').getContext('2d').putImageData(prev, 0, 0);
+}
+
+function colRedo() {
+  if (colState.redoStack.length === 0) return;
+  const next = colState.redoStack.pop();
+  colState.history.push(next);
+  document.getElementById('colorLayerCanvas').getContext('2d').putImageData(next, 0, 0);
+}
+
+function colClear() {
+  const colCanvas = document.getElementById('colorLayerCanvas');
+  const ctx = colCanvas.getContext('2d');
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, CW, CH);
+  saveColHistory();
+}
+
+function colReset() {
+  if (!confirm('Reset the coloring page back to its original black-and-white condition?')) return;
+  colClear();
+  colState.zoom = 1;
+  document.getElementById('canvasStack').style.transform = 'scale(1)';
+}
+
+function colZoom(delta) {
+  colState.zoom = Math.max(0.6, Math.min(2.2, colState.zoom + delta));
+  document.getElementById('canvasStack').style.transform = `scale(${colState.zoom})`;
+}
+
+function colFitScreen() {
+  colState.zoom = 1;
+  document.getElementById('canvasStack').style.transform = 'scale(1)';
+}
+
+function colSaveProgress() {
+  try {
+    const dataUrl = document.getElementById('colorLayerCanvas').toDataURL('image/png');
+    localStorage.setItem('gogo_coloring_save', dataUrl);
+    document.getElementById('colEncourage').textContent = '💾 Progress saved! Great job!';
+  } catch (e) {
+    document.getElementById('colEncourage').textContent = '💾 Progress kept in session!';
+  }
+}
+
+function colDownloadPNG() {
+  const exportCanvas = document.createElement('canvas');
+  exportCanvas.width = CW;
+  exportCanvas.height = CH;
+  const eCtx = exportCanvas.getContext('2d');
+  // Composite Layer 2 (colors) + Layer 1 (protected black outlines)
+  eCtx.drawImage(document.getElementById('colorLayerCanvas'), 0, 0);
+  eCtx.drawImage(document.getElementById('outlineLayerCanvas'), 0, 0);
+
+  const link = document.createElement('a');
+  link.download = 'Gogos_Coloring_Book.png';
+  link.href = exportCanvas.toDataURL('image/png');
+  link.click();
+}
+
+function colToggleFullscreen() {
+  document.getElementById('coloringApp').classList.toggle('fullscreen-mode');
+}
+
+function checkActivity9() {
+  if (checkedActivities[9]) return;
+  checkedActivities[9] = true;
+  activityScores[9] = colState.strokesMade > 0 ? 100 : 75;
+  const fb = document.getElementById('fb_act9');
+  fb.className = 'feedback-msg correct';
+  fb.textContent = '✅ Wonderful artwork! Your Gogo coloring page is complete!';
+  document.getElementById('checkBtn9').disabled = true;
+  updateProgress();
+}
+
+/* =========================================================
+   RESULTS, CHARTS, 8 RECOMMENDATIONS & PRINTING
+   ========================================================= */
+function submitWorksheet() {
+  // Calculate scores for any unchecked activities dynamically without locking them if user still wants to inspect,
+  // or compute current live scores across all 9 activities!
+  const liveScores = { ...activityScores };
+
+  if (!checkedActivities[1]) {
+    let s = 0;
+    for (let i = 1; i <= 3; i++) if (validateSentence(document.getElementById('act1_s' + i).value)) s++;
+    liveScores[1] = Math.round((s / 3) * 100);
+  }
+  if (!checkedActivities[2]) {
+    let s = 0;
+    for (let i = 1; i <= 3; i++) if (validateSentence(document.getElementById('act2_s' + i).value)) s++;
+    liveScores[2] = Math.round((s / 3) * 100);
+  }
+  if (!checkedActivities[3]) {
+    let s = 0;
+    conversationPairs.forEach((_, idx) => {
+      const val = document.getElementById('conv_sel_' + idx).value;
+      if (val !== '' && parseInt(val, 10) === idx) s++;
+    });
+    liveScores[3] = Math.round((s / conversationPairs.length) * 100);
+  }
+  if (!checkedActivities[4]) {
+    liveScores[4] = Math.round((practicedCards.size / 40) * 100);
+  }
+  if (!checkedActivities[5]) {
+    let s = 0;
+    dictationKey.forEach((ans, idx) => {
+      const u = normalizeDictation(document.getElementById('dict_in_' + idx).value);
+      const k = normalizeDictation(ans);
+      const alt = idx === 5 ? normalizeDictation("Jose Pablo has 70 Gogos.") : k;
+      if (u !== '' && (u === k || u === alt)) s++;
+    });
+    liveScores[5] = Math.round((s / dictationKey.length) * 100);
+  }
+  if (!checkedActivities[6]) {
+    const matched = puzzlePieces.filter(p => p.locked).length;
+    liveScores[6] = Math.round((matched / 28) * 100);
+  }
+  if (!checkedActivities[7]) {
+    let s = 0;
+    readingMCQs.forEach((item, qIdx) => {
+      const checked = document.querySelector(`input[name="mcq_${qIdx}"]:checked`);
+      if (checked && parseInt(checked.value, 10) === item.answer) s++;
+    });
+    liveScores[7] = Math.round((s / readingMCQs.length) * 100);
+  }
+  if (!checkedActivities[8]) {
+    let s = 0;
+    syntaxSentences.forEach((ans, idx) => {
+      const built = Array.from(document.getElementById('syn_drop_' + idx).children).map(el => el.textContent).join(' ');
+      if (built === ans) s++;
+    });
+    liveScores[8] = Math.round((s / syntaxSentences.length) * 100);
+  }
+  if (!checkedActivities[9]) {
+    liveScores[9] = colState.strokesMade > 0 ? 100 : 0;
+  }
+
+  const studentName = document.getElementById('studentName').value.trim() || 'Super Student';
+  const dateStr = document.getElementById('worksheetDate').value.trim() || new Date().toLocaleDateString();
+  document.getElementById('resStudentHeader').textContent = `${studentName} • ${dateStr}`;
+
+  const totalPct = Math.round(Object.values(liveScores).reduce((a, b) => a + b, 0) / 9);
+  document.getElementById('resOverallScore').textContent = totalPct + '%';
+
+  let overallFeedback = '';
+  if (totalPct >= 85) {
+    overallFeedback = '🏆 Outstanding Gogo Master! You know your numbers 20-100 in English!';
+  } else if (totalPct >= 65) {
+    overallFeedback = '🌟 Great Job! You are building strong English number skills!';
+  } else if (totalPct >= 40) {
+    overallFeedback = '👍 Good Start! Keep practicing the activities to boost your score!';
+  } else {
+    overallFeedback = '🚀 Keep Going! Complete the remaining activities and review the flashcards!';
+  }
+  document.getElementById('resOverallFeedback').textContent = overallFeedback;
+
+  // Render Colorful Bar Chart
+  const labels = [
+    '1. Video Discussion', '2. Comic Story', '3. Conversation',
+    '4. 40 Flashcards', '5. Dictation', '6. 28-Piece Puzzle',
+    '7. Reading Comp.', '8. Syntax Order', '9. Coloring Book'
+  ];
+  const barColors = [
+    '#ef4444', '#f97316', '#f59e0b',
+    '#10b981', '#06b6d4', '#3b82f6',
+    '#8b5cf6', '#ec4899', '#14b8a6'
+  ];
+
+  const barContainer = document.getElementById('barChartContainer');
+  barContainer.innerHTML = '';
+  labels.forEach((lbl, i) => {
+    const val = liveScores[i + 1];
+    barContainer.innerHTML += `
+      <div class="bar-row">
+        <div class="bar-label"><span>${lbl}</span><span>${val}%</span></div>
+        <div class="bar-bg">
+          <div class="bar-val" style="width:${val}%; background:${barColors[i]};"></div>
+        </div>
+      </div>
+    `;
+  });
+
+  // Render Colorful Donut Chart
+  drawDonutChart(totalPct);
+
+  // Generate 8 Specific Recommendations based on user answers & results
+  generateEightRecommendations(liveScores);
+
+  goToSection(10);
+}
+
+function drawDonutChart(pct) {
+  const canvas = document.getElementById('donutChartCanvas');
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  const cx = 120, cy = 120, r = 86, lw = 28;
+  // Track
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, 0, Math.PI * 2);
+  ctx.strokeStyle = '#cbd5e1';
+  ctx.lineWidth = lw;
+  ctx.stroke();
+
+  // Gradient Arc
+  const grad = ctx.createLinearGradient(0, 0, 240, 240);
+  grad.addColorStop(0, '#0ea5e9');
+  grad.addColorStop(0.5, '#8b5cf6');
+  grad.addColorStop(1, '#f97316');
+
+  const endAngle = -Math.PI / 2 + (Math.PI * 2 * (pct / 100));
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, -Math.PI / 2, endAngle);
+  ctx.strokeStyle = grad;
+  ctx.lineWidth = lw;
+  ctx.lineCap = 'round';
+  ctx.stroke();
+
+  // Center Text
+  ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--text-primary').trim() || '#1a2234';
+  ctx.font = '900 34px Arial, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(pct + '%', cx, cy);
+
+  document.getElementById('donutLegend').innerHTML = `
+    <span style="color:#0ea5e9;">● Completed Mastery: ${pct}%</span> &nbsp;|&nbsp;
+    <span style="color:#94a3b8;">● Room to Grow: ${100 - pct}%</span>
+  `;
+}
+
+function generateEightRecommendations(scores) {
+  const recs = [];
+
+  if (scores[1] < 100) {
+    recs.push("1. Video Writing: Write 3 full sentences using 'I see...' and a number from 20 to 100 about Video1.");
+  } else {
+    recs.push("1. Video Writing Mastery: Try adding color adjectives (red, blue, green) to your 3 video sentences.");
+  }
+
+  if (scores[2] < 100) {
+    recs.push("2. Comic Storytelling: Describe the characters in Image2 using simple subject + verb + number sentences.");
+  } else {
+    recs.push("2. Comic Storytelling Mastery: Practice reading your 3 comic sentences aloud to Mr. Rocha.");
+  }
+
+  if (scores[3] < 80) {
+    recs.push("3. Shopping Dialogue: Match question words ('Where', 'How much', 'How many') with the exact number or place answer.");
+  } else {
+    recs.push("3. Shopping Dialogue Mastery: Role-play Student A and Student B with a classmate using numbers 20–100.");
+  }
+
+  if (scores[4] < 80) {
+    recs.push("4. Number Flashcards: Flip through all 40 flashcards and click 'Read Aloud' to master pronunciation of 20–100.");
+  } else {
+    recs.push("4. Number Flashcards Mastery: Challenge yourself to spell numbers like 'forty' (no 'u') and 'seventy' from memory.");
+  }
+
+  if (scores[5] < 80) {
+    recs.push("5. Dictation Listening: Replay Audio1–Audio8 and check capital letters, periods, and number digits (20, 30, 40, 50, 60, 70, 80, 100).");
+  } else {
+    recs.push("5. Dictation Listening Mastery: Great ear! Practice writing the number words (twenty through one hundred) in those 8 sentences.");
+  }
+
+  if (scores[7] < 100) {
+    recs.push("6. Reading Comprehension: Re-read 'My Gogos Collection' and underline Ben's age (7), Gogos count (40), favorite color (red), and box color (blue).");
+  } else {
+    recs.push("6. Reading Comprehension Mastery: Compare Ben's 40 Gogos with Tom's 30 and Sam's 20—together they have 90 Gogos!");
+  }
+
+  if (scores[8] < 80) {
+    recs.push("7. Sentence Syntax: Start every A1 sentence with the capital-letter word and end with the word that has a period.");
+  } else {
+    recs.push("7. Sentence Syntax Mastery: Excellent word order! Write 2 new A1 sentences of your own using numbers 85 and 95.");
+  }
+
+  if (scores[6] < 100 || scores[9] < 100) {
+    recs.push("8. Visual & Creative Focus: Finish placing all 28 puzzle pieces in Activity 6 and color your Gogo character in Activity 9.");
+  } else {
+    recs.push("8. Visual & Creative Mastery: Download your finished PNG artwork from Activity 9 to share with Mr. Rocha!");
+  }
+
+  const list = document.getElementById('recommendationsList');
+  list.innerHTML = '';
+  recs.slice(0, 8).forEach(r => {
+    const li = document.createElement('li');
+    li.className = 'rec-item';
+    li.textContent = r;
+    list.appendChild(li);
+  });
+}
+
+function printResults() {
+  window.scrollTo(0, 0);
+  window.print();
+}
+
+/* =========================================================
+   BOOT APPLICATION
+   ========================================================= */
+window.addEventListener('DOMContentLoaded', () => {
+  initActivity3();
+  initFlashcards();
+  initActivity5();
+  setupPuzzleImage();
+  initActivity7();
+  initActivity8();
+  initColoringBook();
+  updateProgress();
+});
+</script>
+</body>
+</html>
